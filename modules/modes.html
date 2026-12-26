@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Choose between asking, planning, and allowing Claude to make changes."><title>Choose an action level — Claude Ops</title><script src="../theme.js"></script><link rel="stylesheet" href="../styles.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="../index.html">Claude Ops</a><button class="icon-button menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar"><span class="menu-icon" aria-hidden="true"></span><span class="sr-only">Open lessons menu</span></button><button class="icon-button" id="themeToggle" type="button" aria-label="Switch color theme">Theme</button></header>
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation"><nav id="courseNav" aria-label="Course lessons"></nav></aside><div class="backdrop" id="backdrop" hidden></div>
+  <main id="main" class="lesson-main">
+    <p class="breadcrumb"><a href="../index.html">All lessons</a> / Lesson 09</p>
+    <header class="module-hero"><p class="eyebrow">Lesson 09 of 14 · Set the amount of action</p><h1>Choose Ask, Plan, or Build</h1><p class="lede">Match Claude’s freedom to the risk of the task. If you are unsure, ask first and keep edits under your control.</p></header>
+    <figure class="concept-diagram"><figcaption>Move from explanation to action only when you are ready.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Ask</strong><span>Understand the problem</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Plan</strong><span>Review steps and files</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Build</strong><span>Approve, test, and inspect</span></div></div></figure>
+    <figure class="concept-diagram lld-diagram"><figcaption>LLD · Increase autonomy only after you have checked the plan and risk.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Classify the task</strong><span>Check risk, uncertainty, and reversibility</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Ask or plan first</strong><span>Learn the behavior or inspect proposed files and tests</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Approve bounded work</strong><span>Allow only the next safe implementation step</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Review and verify</strong><span>Inspect changes and run the relevant checks</span></div></div></figure>
+    <div class="search-wrap lesson-search"><label for="search">Search this lesson</label><div class="search-input"><input id="search" type="search" autocomplete="off" placeholder="Try “Plan” or “approval”" aria-controls="searchStatus"><kbd>/</kbd></div><p id="searchStatus" role="status" aria-live="polite">3 lesson topics</p></div>
+    <section class="lesson-card searchable">
+      <h2>1. Know the action levels</h2>
+      <div class="table-wrap"><table><thead><tr><th>Level</th><th>What happens</th><th>Good starting use</th></tr></thead><tbody>
+        <tr><td>Ask</td><td>Claude explains or answers. You make changes yourself.</td><td>Learn what a function does.</td></tr>
+        <tr><td>Plan</td><td>Claude inspects and proposes steps before editing.</td><td>Plan a change across files or with unclear requirements.</td></tr>
+        <tr><td>Build with approval</td><td>You review tool actions and proposed edits as they happen.</td><td>Unfamiliar or high-impact code.</td></tr>
+        <tr><td>Build with auto-accept</td><td>Claude performs allowed actions without pausing for each one.</td><td>Routine, low-risk, reversible work after you trust the checks.</td></tr>
+      </tbody></table></div>
+      <p>Plan Mode controls the work before implementation; permission settings decide which actions can proceed. Exact mode names and shortcuts vary, so check <code>/help</code> for your version.</p>
+    </section>
+    <section class="lesson-card searchable">
+      <h2>2. Ask before planning around unknowns</h2>
+      <p>Before making a plan, check whether the goal, scope, constraints, acceptance check, or risk is unclear. If the missing answer could change the plan, ask the user focused questions and wait before planning or editing. Do not fill the gap with a guess.</p>
+      <p class="callout"><strong>Why this matters:</strong> A wrong assumption can send work into the wrong files, miss a required behavior, or create an unsafe plan. Asking early prevents rework and keeps decisions that belong to the user in their hands. If the request is already clear, confirm your understanding and continue without needless questions.</p>
+      <div class="practice-grid">
+        <div class="practice-example good"><h3>Good practice</h3><p>“Before I plan the migration, should it target staging or production, and what is the rollback requirement? I’ll wait for your answer before writing the plan.”</p></div>
+        <div class="practice-example bad"><h3>Avoid this</h3><p>“I’ll assume staging and no downtime,” then planning work around choices the user never approved.</p></div>
+      </div>
+    </section>
+    <section class="lesson-card searchable">
+      <h2>3. Make approval useful</h2>
+      <div class="practice-grid">
+        <div class="practice-example good"><h3>Good practice</h3><p>For a multi-file change, ask for a plan, check the file list and test plan, then approve a small implementation.</p></div>
+        <div class="practice-example bad"><h3>Avoid this</h3><p>Enable automatic changes for a destructive database migration before you know what commands will run.</p></div>
+      </div>
+      <p>Do not spend planning time on a typo with an obvious fix. Do slow down for production data, public interfaces, permissions, and changes with unclear requirements.</p>
+    </section>
+    <section class="lesson-card searchable practice-task">
+      <h2>4. Your practice</h2><p><strong>Task:</strong> Ask Claude to plan a small multi-file change without implementing it. First identify any missing decisions that could change the plan, ask the user about them, and wait.</p><p><strong>You are done when:</strong> You can state which mode is appropriate, which assumptions were resolved, and what you would inspect before approving the next step.</p>
+    </section>
+    <nav class="lesson-pager" aria-label="Lesson navigation"><a href="mcp.html"><span aria-hidden="true">←</span> Previous: Connect external tools</a><a href="prompting.html">Next: Write a clear request <span aria-hidden="true">→</span></a></nav>
+    <footer><p>Claude Ops · Lesson 09 · <a href="../README.md">Project setup and maintenance</a></p></footer>
+  </main><script src="../app.js"></script>
+</body>
+</html>

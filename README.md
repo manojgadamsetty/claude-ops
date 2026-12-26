@@ -1,21 +1,23 @@
 # Claude Ops
 
-Claude Ops is a zero-build-step, beginner-friendly learning guide and starter kit for engineers using Claude and Claude Code. It introduces core ideas in plain English, gives small practice steps, and leaves advanced automation for later. The website is plain HTML, CSS, and JavaScript. Python is used only for repository validation and small automation scripts; no package installation is needed.
+Claude Ops is a zero-build-step, beginner-friendly learning guide and starter kit for engineers using Claude and Claude Code. It explains core ideas with clear examples, gives small practice steps, and leaves advanced automation for later. The website is plain HTML, CSS, and JavaScript. Python is used only for repository validation and small automation scripts; no package installation is needed.
 
 ## Learning path
 
-New to Claude Code? Read sections 1–3 to get oriented and understand how Claude works in a repository. Then try the prompt exercise in section 10 and verify the result using section 11. Sections 7–9 and 13 are reference topics; you can return to them when you need those tools.
+New to Claude Code? Read lessons 1–3 to get oriented and understand how Claude works in a repository. Then try the prompt exercise in lesson 10 and verify the result using lesson 11. Lessons 7–9 and 13–15 are reference topics; you can return to them when you need those tools.
 
 ## Repository guide
 
 | Path | Purpose |
 |---|---|
-| `index.html` | Manual content and semantic page structure |
+| `index.html` | Course home, learning path, and links to each lesson |
+| `modules/` | 15 separate HTML lesson pages, each with a concept diagram, examples, and practice |
 | `styles.css` | Responsive layout, light/dark themes, and print styles |
-| `app.js` | Search, tabs, copy controls, theme persistence, and mobile drawer |
+| `app.js` | Search, shared lesson navigation, tabs, copy controls, and mobile drawer |
+| `theme.js` | Applies the saved/system theme before the page styles render |
 | `templates/` | Copyable Claude, MCP, settings, skill, agent, and command examples |
 | `docs/ARCHITECTURE.md` | System map, page flow, and repository invariants |
-| `scripts/validate.py` | Dependency-free HTML-link, JSON, and template checks |
+| `scripts/validate.py` | Dependency-free multi-page links, anchors, practice, JSON, and template checks |
 | `.claude/` | Claude Code project settings, rules, skills, agents, and commands |
 | `.github/` | Copilot instructions, prompts, agents, skills, and Pages workflow |
 
@@ -36,9 +38,10 @@ Run the repository checks before committing:
 ```sh
 python3 scripts/validate.py
 node --check app.js
+node --check theme.js
 ```
 
-The Python validator uses only the Python standard library: no `pip install`, virtual environment, or `requirements.txt` is needed. It checks local page links and anchors, parses the JSON configuration examples, and verifies starter templates exist. JavaScript syntax is checked separately by Node.
+The Python validator uses only the Python standard library: no `pip install`, virtual environment, or `requirements.txt` is needed. It checks links and anchors across the home page and all 15 modules, verifies the home-page project flow links to every module, checks every module has an LLD, diagram, good/bad examples, and practice task, parses JSON configuration examples, and checks starter templates exist. JavaScript syntax is checked separately by Node.
 
 ### Adding Python automation
 
@@ -101,6 +104,8 @@ For a one-user server, use `claude mcp add --scope user ...`; for an unshared pr
 - Copilot repository instructions: `.github/copilot-instructions.md`
 - Copilot scoped instructions: `.github/instructions/`
 - Copilot agents, skills, and prompts: `.github/agents/`, `.github/skills/`, `.github/prompts/`
+
+The Claude and Copilot repository instructions ask the user to resolve material ambiguities before a plan or edit begins. This avoids guessed scope, missed requirements, risky decisions, and rework; when the request is already clear, the assistant should confirm its understanding and proceed without unnecessary questions. See Lesson 09 for examples.
 
 Run validation before creating a commit. Use a Conventional Commit subject, for example `feat: add local MCP setup guidance`, and include the repository's Copilot co-author trailer. Push a feature branch and open a review-ready PR only after validation and commit are complete. See `.claude/skills/validate/`, `.claude/skills/commit/`, and `.claude/skills/raise-pr/` for the detailed workflows.
 

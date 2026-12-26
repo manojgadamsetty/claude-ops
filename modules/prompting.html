@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Write specific, testable engineering requests for Claude."><title>Write a clear request — Claude Ops</title><script src="../theme.js"></script><link rel="stylesheet" href="../styles.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="../index.html">Claude Ops</a><button class="icon-button menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar"><span class="menu-icon" aria-hidden="true"></span><span class="sr-only">Open lessons menu</span></button><button class="icon-button" id="themeToggle" type="button" aria-label="Switch color theme">Theme</button></header>
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation"><nav id="courseNav" aria-label="Course lessons"></nav></aside><div class="backdrop" id="backdrop" hidden></div>
+  <main id="main" class="lesson-main">
+    <p class="breadcrumb"><a href="../index.html">All lessons</a> / Lesson 10</p>
+    <header class="module-hero"><p class="eyebrow">Lesson 10 of 14 · Ask for useful work</p><h1>Write a clear engineering request</h1><p class="lede">A good request is not magic wording. It gives Claude a goal, a place to start, boundaries, and a way to prove the work is done.</p></header>
+    <figure class="concept-diagram"><figcaption>Four parts turn an unclear request into work you can verify.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Goal</strong><span>What should change?</span></div><span class="flow-arrow" aria-hidden="true">+</span><div class="flow-node"><strong>Context</strong><span>Which files matter?</span></div><span class="flow-arrow" aria-hidden="true">+</span><div class="flow-node"><strong>Boundary</strong><span>What must stay the same?</span></div><span class="flow-arrow" aria-hidden="true">+</span><div class="flow-node"><strong>Check</strong><span>How will you know?</span></div></div></figure>
+    <figure class="concept-diagram lld-diagram"><figcaption>LLD · Assemble the request before asking Claude to change code.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>State the outcome</strong><span>Describe the behavior, not a guessed implementation</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Name the context</strong><span>Point to relevant files, errors, or examples</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Set boundaries</strong><span>List what must not change and whether edits are allowed</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Define proof</strong><span>Specify the test or observable result</span></div></div></figure>
+    <div class="search-wrap lesson-search"><label for="search">Search this lesson</label><div class="search-input"><input id="search" type="search" autocomplete="off" placeholder="Try “example” or “clarify”" aria-controls="searchStatus"><kbd>/</kbd></div><p id="searchStatus" role="status" aria-live="polite">3 lesson topics</p></div>
+    <section class="lesson-card searchable">
+      <h2>1. Use a four-part request</h2>
+      <ol><li><strong>Goal:</strong> What should change?</li><li><strong>Context:</strong> Which files or behavior should Claude inspect?</li><li><strong>Boundary:</strong> What must stay the same?</li><li><strong>Check:</strong> How will you verify the result?</li></ol>
+      <div class="practice-grid">
+        <div class="practice-example good"><h3>Good example</h3><pre><code>In app.js, make Escape clear the search field.
+Keep the "/" shortcut and theme behavior unchanged.
+Run node --check app.js and describe the change.</code></pre></div>
+        <div class="practice-example bad"><h3>Weak example</h3><p>“Improve the website and fix anything that seems wrong.” No scope or proof of completion is given.</p></div>
+      </div>
+    </section>
+    <section class="lesson-card searchable">
+      <h2>2. Clarify before planning or editing</h2>
+      <p>If an unclear requirement, edge case, or convention could change the solution, ask the user focused questions before making a plan or editing. Wait for the answers; do not turn assumptions into decisions. If the request is clear, briefly restate the goal and proceed.</p>
+      <pre><code>Before editing any files, list your assumptions.
+If goal, scope, edge cases, or conventions are ambiguous,
+ask up to 3 focused questions and wait for my answers before planning or editing.</code></pre>
+      <p class="callout"><strong>Why ask first?</strong> One short question can prevent work on the wrong feature, missed acceptance criteria, or an unsafe change. It also makes the plan easier to review because the user has confirmed its important choices.</p>
+      <p>For unrelated tasks, start with <code>/clear</code>. For a question that should not change the current task, use a side-question feature if your version provides one.</p>
+    </section>
+    <section class="lesson-card searchable practice-task">
+      <h2>3. Your practice</h2><p><strong>Task:</strong> Write a four-part request for a small change in a file you understand. First ask Claude to restate the goal and verification plan; then decide whether to let it edit.</p><p><strong>You are done when:</strong> The request has one clear outcome and a check you can run yourself.</p>
+    </section>
+    <nav class="lesson-pager" aria-label="Lesson navigation"><a href="modes.html"><span aria-hidden="true">←</span> Previous: Choose an action level</a><a href="verification.html">Next: Verify the answer <span aria-hidden="true">→</span></a></nav>
+    <footer><p>Claude Ops · Lesson 10 · <a href="../README.md">Project setup and maintenance</a></p></footer>
+  </main><script src="../app.js"></script>
+</body>
+</html>

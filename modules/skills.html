@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Create Claude Code skills for personal and team workflows."><title>Reusable skills — Claude Ops</title><script src="../theme.js"></script><link rel="stylesheet" href="../styles.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="../index.html">Claude Ops</a><button class="icon-button menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar"><span class="menu-icon" aria-hidden="true"></span><span class="sr-only">Open lessons menu</span></button><button class="icon-button" id="themeToggle" type="button" aria-label="Switch color theme">Theme</button></header>
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation"><nav id="courseNav" aria-label="Course lessons"></nav></aside><div class="backdrop" id="backdrop" hidden></div>
+  <main id="main" class="lesson-main">
+    <p class="breadcrumb"><a href="../index.html">All lessons</a> / Lesson 06</p>
+    <header class="module-hero"><p class="eyebrow">Lesson 06 of 14 · Reuse a good process</p><h1>Save repeatable work as skills</h1><p class="lede">A skill is a saved recipe for a job you do more than once. It helps Claude follow the same steps without you rewriting them each time.</p></header>
+    <figure class="concept-diagram"><figcaption>Turn a repeated task into a reviewed, reusable procedure.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Repeat a task</strong><span>Notice a stable workflow</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Write a skill</strong><span>Steps, checks, and boundaries</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Reuse it</strong><span>Personal or team location</span></div></div></figure>
+    <figure class="concept-diagram lld-diagram"><figcaption>LLD · Turn one stable job into a tested skill that another person can repeat.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Define the trigger</strong><span>When should this skill run?</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Write the recipe</strong><span>Inputs, steps, output, and limits in <code>SKILL.md</code></span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Choose its location</strong><span>Personal or shared project folder</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Test and refine</strong><span>Run one safe example and check the output</span></div></div></figure>
+    <div class="search-wrap lesson-search"><label for="search">Search this lesson</label><div class="search-input"><input id="search" type="search" autocomplete="off" placeholder="Try “global” or “project”" aria-controls="searchStatus"><kbd>/</kbd></div><p id="searchStatus" role="status" aria-live="polite">3 lesson topics</p></div>
+    <section class="lesson-card searchable">
+      <h2>1. Choose who should use it</h2>
+      <div class="table-wrap"><table><thead><tr><th>Location</th><th>Who uses it?</th><th>Example path</th></tr></thead><tbody>
+        <tr><td>Global</td><td>You, across your repositories; keep personal.</td><td><code>~/.claude/skills/review/SKILL.md</code></td></tr>
+        <tr><td>Project</td><td>Teammates who clone the repository.</td><td><code>.claude/skills/review/SKILL.md</code></td></tr>
+      </tbody></table></div>
+      <p>Follow organization policy first. Name skills for a specific task, such as <code>api-review</code>, rather than a broad name such as <code>helper</code>.</p>
+      <pre><code>mkdir -p .claude/skills/api-review
+cp templates/SKILL.md .claude/skills/api-review/SKILL.md</code></pre>
+    </section>
+    <section class="lesson-card searchable">
+      <h2>2. Write a recipe people can repeat</h2>
+      <p>Include when to use the skill, the exact steps, evidence to inspect, a useful output format, and limits such as “do not edit files.” Keep the instructions focused on one workflow.</p>
+      <div class="practice-grid">
+        <div class="practice-example good"><h3>Good practice</h3><p>“Inspect the diff, read the changed functions, run the targeted test, report findings with file and line. Do not edit.”</p></div>
+        <div class="practice-example bad"><h3>Avoid this</h3><p>One giant skill that tries to deploy, review security, update docs, and rewrite code for every request.</p></div>
+      </div>
+    </section>
+    <section class="lesson-card searchable practice-task">
+      <h2>3. Your practice</h2><p><strong>Task:</strong> Choose a workflow you have repeated. Draft a skill in a personal folder first; move it to the project only if teammates will benefit.</p><p><strong>You are done when:</strong> A teammate can follow the steps and know what output and checks to expect.</p>
+    </section>
+    <nav class="lesson-pager" aria-label="Lesson navigation"><a href="building-blocks.html"><span aria-hidden="true">←</span> Previous: Instructions &amp; safeguards</a><a href="commands.html">Next: Slash commands <span aria-hidden="true">→</span></a></nav>
+    <footer><p>Claude Ops · Lesson 06 · <a href="../README.md">Project setup and maintenance</a></p></footer>
+  </main><script src="../app.js"></script>
+</body>
+</html>

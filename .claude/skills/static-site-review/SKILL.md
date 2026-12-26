@@ -13,7 +13,7 @@ Find correctness, accessibility, responsiveness, and deployment regressions in t
 2. Inspect the affected HTML, CSS, JavaScript, workflow, or template.
 3. Verify relative links and heading/TOC anchors.
 4. Check keyboard interaction, mobile drawer behavior, dark mode, and print CSS.
-5. Run `node --check app.js`.
+5. Run `node --check app.js && node --check theme.js`.
 6. Run a local HTTP server and request the page plus key assets.
 
 ## Findings

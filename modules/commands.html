@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Learn common Claude Code slash commands and create safe custom commands."><title>Slash commands — Claude Ops</title><script src="../theme.js"></script><link rel="stylesheet" href="../styles.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="../index.html">Claude Ops</a><button class="icon-button menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar"><span class="menu-icon" aria-hidden="true"></span><span class="sr-only">Open lessons menu</span></button><button class="icon-button" id="themeToggle" type="button" aria-label="Switch color theme">Theme</button></header>
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation"><nav id="courseNav" aria-label="Course lessons"></nav></aside><div class="backdrop" id="backdrop" hidden></div>
+  <main id="main" class="lesson-main">
+    <p class="breadcrumb"><a href="../index.html">All lessons</a> / Lesson 07</p>
+    <header class="module-hero"><p class="eyebrow">Lesson 07 of 14 · Save time</p><h1>Use slash commands</h1><p class="lede">A slash command is a shortcut you type into Claude Code. Built-ins control the session; custom commands save a prompt you reuse.</p></header>
+    <figure class="concept-diagram"><figcaption>A custom command turns a repeated request into a named action.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>/command</strong><span>You enter a shortcut and optional arguments</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Saved prompt</strong><span>Instructions and allowed tools</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Useful output</strong><span>You still review the result</span></div></div></figure>
+    <figure class="concept-diagram lld-diagram"><figcaption>LLD · Check available built-ins, add only a repeatable command, and inspect its output.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Check <code>/help</code></strong><span>Confirm what your installed version supports</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Write one command</strong><span>Prompt, arguments, and action boundaries</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Run it on a safe task</strong><span>Pass only the values that change</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Review the output</strong><span>Check actions and results before reuse</span></div></div></figure>
+    <div class="search-wrap lesson-search"><label for="search">Search this lesson</label><div class="search-input"><input id="search" type="search" autocomplete="off" placeholder="Try “/help” or “custom”" aria-controls="searchStatus"><kbd>/</kbd></div><p id="searchStatus" role="status" aria-live="polite">3 lesson topics</p></div>
+    <section class="lesson-card searchable">
+      <h2>1. Learn the commands you need first</h2>
+      <div class="table-wrap"><table><thead><tr><th>Need</th><th>Try</th></tr></thead><tbody>
+        <tr><td>See what your version supports</td><td><code>/help</code></td></tr>
+        <tr><td>Start a separate task</td><td><code>/clear</code></td></tr>
+        <tr><td>Summarize a long ongoing task</td><td><code>/compact</code></td></tr>
+        <tr><td>Inspect integrations</td><td><code>/mcp</code></td></tr>
+        <tr><td>Check usage</td><td><code>/usage</code> or <code>/cost</code>, if available</td></tr>
+      </tbody></table></div>
+      <p>Command names and features can change between versions. Ask <code>/help</code> in your installed version instead of assuming every online list applies.</p>
+    </section>
+    <section class="lesson-card searchable">
+      <h2>2. Make a custom command for a repeated task</h2>
+      <p>Put project commands in <code>.claude/commands/</code> and personal commands in <code>~/.claude/commands/</code>. Subfolders can create namespaces. Use arguments for values that change between runs.</p>
+      <pre><code>---
+description: Summarize the current change
+argument-hint: "[base branch]"
+---
+Compare the current changes with $ARGUMENTS.
+Summarize behavior, risks, and tests. Do not edit files.</code></pre>
+      <div class="practice-grid">
+        <div class="practice-example good"><h3>Good practice</h3><p>Keep a command narrow, name its expected output, and explicitly say whether it may edit files.</p></div>
+        <div class="practice-example bad"><h3>Avoid this</h3><p>Grant every tool and ask a vague command to “do whatever is necessary.”</p></div>
+      </div>
+    </section>
+    <section class="lesson-card searchable practice-task">
+      <h2>3. Your practice</h2><p><strong>Task:</strong> Run <code>/help</code>. Then read <code>.claude/commands/review.md</code> and identify its description and restrictions.</p><p><strong>You are done when:</strong> You can tell a built-in command from a saved project command and explain what the custom command is allowed to do.</p>
+    </section>
+    <nav class="lesson-pager" aria-label="Lesson navigation"><a href="skills.html"><span aria-hidden="true">←</span> Previous: Reusable skills</a><a href="mcp.html">Next: Connect external tools <span aria-hidden="true">→</span></a></nav>
+    <footer><p>Claude Ops · Lesson 07 · <a href="../README.md">Project setup and maintenance</a></p></footer>
+  </main><script src="../app.js"></script>
+</body>
+</html>

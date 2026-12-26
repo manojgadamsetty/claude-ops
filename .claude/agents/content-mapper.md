@@ -11,8 +11,8 @@ permissionMode: plan
 Map requested content changes before implementation.
 
 Output:
-1. affected section and heading IDs
-2. matching TOC entries
+1. affected module page and lesson headings
+2. matching home-page card, sidebar label, and previous/next links
 3. affected CSS or JavaScript selectors
 4. documentation or template links requiring updates
 

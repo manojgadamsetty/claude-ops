@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Teach Claude the shape and boundaries of a software repository."><title>Explain your codebase — Claude Ops</title><script src="../theme.js"></script><link rel="stylesheet" href="../styles.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="../index.html">Claude Ops</a><button class="icon-button menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar"><span class="menu-icon" aria-hidden="true"></span><span class="sr-only">Open lessons menu</span></button><button class="icon-button" id="themeToggle" type="button" aria-label="Switch color theme">Theme</button></header>
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation"><nav id="courseNav" aria-label="Course lessons"></nav></aside><div class="backdrop" id="backdrop" hidden></div>
+  <main id="main" class="lesson-main">
+    <p class="breadcrumb"><a href="../index.html">All lessons</a> / Lesson 03</p>
+    <header class="module-hero"><p class="eyebrow">Lesson 03 of 14 · Give context</p><h1>Explain your codebase</h1><p class="lede">A repository is your project’s code and files. An architecture map is the “you are here” sign that helps Claude find the right place to make a change.</p></header>
+    <figure class="concept-diagram"><figcaption>Start broad, then guide Claude to the files and checks for this task.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>CLAUDE.md</strong><span>Commands and quick orientation</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Architecture map</strong><span>Modules, boundaries, and data flow</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Relevant files</strong><span>Implementation and tests</span></div></div></figure>
+    <div class="search-wrap lesson-search"><label for="search">Search this lesson</label><div class="search-input"><input id="search" type="search" autocomplete="off" placeholder="Try “CLAUDE.md” or “map”" aria-controls="searchStatus"><kbd>/</kbd></div><p id="searchStatus" role="status" aria-live="polite">3 lesson topics</p></div>
+    <section class="lesson-card searchable">
+      <h2>What are HLD and LLD?</h2>
+      <p><strong>High-level design (HLD)</strong> shows the main parts of a system and how they connect. <strong>Low-level design (LLD)</strong> zooms in on one part: the files, steps, inputs, outputs, and checks that make it work. Start with HLD to choose the right boundary; use LLD to implement and test it.</p>
+      <figure class="concept-diagram">
+        <figcaption>HLD · This site is served as static files; there is no application server or database.</figcaption>
+        <div class="flow-diagram"><div class="flow-node"><strong>Engineer</strong><span>Opens a page</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>GitHub Pages</strong><span>Serves files</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>HTML page</strong><span>Content and structure</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>CSS + JavaScript</strong><span>Presentation and interactions</span></div></div>
+      </figure>
+      <figure class="concept-diagram">
+        <figcaption>LLD · Trace this site’s search from the input to matching content and its result count.</figcaption>
+        <div class="flow-diagram"><div class="flow-node"><strong><code>#search</code></strong><span>Input event starts filtering</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong><code>filterItems()</code></strong><span>Trim and lowercase the query in <code>app.js</code></span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong><code>.searchable</code></strong><span>Compare local text and show matching items</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong><code>#searchStatus</code></strong><span>Announce the visible result count</span></div></div>
+      </figure>
+      <p class="callout">Use HLD when you need to understand boundaries or dependencies. Use LLD when you need to trace one behavior through code. A useful architecture document connects both views.</p>
+    </section>
+    <section class="lesson-card searchable">
+      <h2>1. Give the project a short map</h2>
+      <p>Start with a root <code>CLAUDE.md</code>. Keep it short: common commands, folder layout, conventions, and links to deeper explanations. For a larger repository, write <code>docs/ARCHITECTURE.md</code> with entry points, module responsibilities, data flow, important contracts, and risky areas.</p>
+      <div class="diagram"><pre><code>CLAUDE.md                 quick orientation, commands
+docs/ARCHITECTURE.md      deeper map, boundaries, data flow
+services/billing/CLAUDE.md  local rules for one package</code></pre></div>
+      <p>Nested instructions are useful in a monorepo (one repository containing multiple apps or services). Put details close to the code they describe.</p>
+    </section>
+    <section class="lesson-card searchable">
+      <h2>2. Ask before you edit</h2>
+      <div class="practice-grid">
+        <div class="practice-example good"><h3>Good practice</h3><pre><code>Read CLAUDE.md and trace how search works.
+Tell me which files handle it and how I can test it.
+Do not edit files yet.</code></pre></div>
+        <div class="practice-example bad"><h3>Avoid this</h3><p>“Search the whole repository and fix whatever looks wrong.” This has no boundary, acceptance check, or approval point.</p></div>
+      </div>
+      <p>For a first architecture draft, ask Claude to inspect entry points and tests, mark uncertain claims, and propose a document. A human must check the map before the team relies on it.</p>
+    </section>
+    <section class="lesson-card searchable practice-task">
+      <h2>3. Your practice</h2><p><strong>Task:</strong> Ask Claude to explain one small feature: where it starts, what files implement it, and what test covers it.</p><p><strong>You are done when:</strong> You opened those files and confirmed the explanation matches the code. If you later write the map, update it when those boundaries change.</p>
+    </section>
+    <nav class="lesson-pager" aria-label="Lesson navigation"><a href="clients.html"><span aria-hidden="true">←</span> Previous: Choose your workspace</a><a href="memory.html">Next: Focus the conversation <span aria-hidden="true">→</span></a></nav>
+    <footer><p>Claude Ops · Lesson 03 · <a href="../README.md">Project setup and maintenance</a></p></footer>
+  </main><script src="../app.js"></script>
+</body>
+</html>

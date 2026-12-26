@@ -5,7 +5,7 @@ description: Validate and create a focused Conventional Commit.
 
 # Commit
 
-1. Run `python3 scripts/validate.py && node --check app.js`.
+1. Run `python3 scripts/validate.py && node --check app.js && node --check theme.js`.
 2. Inspect staged and unstaged changes.
 3. Stage only task-related files.
 4. Run `git diff --cached --check`.

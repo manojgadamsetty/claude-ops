@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Understand generative API costs, prompt caching, and the engineering work needed to run APIs reliably in production."><title>Managing Generative APIs in Production — Claude Ops</title><script src="../theme.js"></script><link rel="stylesheet" href="../styles.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="../index.html">Claude Ops</a><button class="icon-button menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar"><span class="menu-icon" aria-hidden="true"></span><span class="sr-only">Open lessons menu</span></button><button class="icon-button" id="themeToggle" type="button" aria-label="Switch color theme">Theme</button></header>
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation"><nav id="courseNav" aria-label="Course lessons"></nav></aside><div class="backdrop" id="backdrop" hidden></div>
+  <main id="main" class="lesson-main">
+    <p class="breadcrumb"><a href="../index.html">All lessons</a> / Lesson 14</p>
+    <header class="module-hero"><p class="eyebrow">Lesson 14 of 15 · Advanced · Optional</p><h1>Managing Generative APIs in Production</h1><p class="lede">A model API lets an application send requests to a model. To use it reliably, your team must manage cost, response time, changing context, and temporary failures. This lesson explains how API billing and prompt caching work.</p></header>
+    <figure class="concept-diagram"><figcaption>Prepare each request, set limits, then check what happened.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Prepare context</strong><span>Keep reusable instructions together</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Set limits</strong><span>Choose a model, response cap, and budget</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Send request</strong><span>Handle slow responses and errors</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Review results</strong><span>Check cost, response time, and quality</span></div></div></figure>
+    <figure class="concept-diagram lld-diagram"><figcaption>LLD · Low-level design: build the request, apply limits, handle the response, and record usage.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Assemble the prompt</strong><span>Reuse stable content; add changing input last</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Apply limits</strong><span>Choose a suitable model and set max_tokens</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Send and handle</strong><span>Track response time, errors, and retries</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Review usage</strong><span>Compare token charges and answer quality</span></div></div></figure>
+    <div class="search-wrap lesson-search"><label for="search">Search this lesson</label><div class="search-input"><input id="search" type="search" autocomplete="off" placeholder="Try “cache”, “Haiku”, or “batch”" aria-controls="searchStatus"><kbd>/</kbd></div><p id="searchStatus" role="status" aria-live="polite">4 lesson topics</p></div>
+
+    <section class="lesson-card searchable">
+      <h2>14.1 Web App vs. Production API Mental Model</h2>
+      <p>A chat website gives a person a ready-made way to use a model, usually through a subscription with product-specific limits. An API (Application Programming Interface) lets your application send requests to a model. With an API, the provider counts input and output tokens for billing; features such as prompt caching and fast mode can have different rates.</p>
+      <p>An API request is <strong>stateless</strong>: it does not remember earlier messages unless your application sends the needed history or context again. Your application also manages credentials, response length, how long to wait for a response, provider request limits, retries, and cost monitoring. This gives you more control, but your team is responsible for those tasks.</p>
+      <div class="practice-grid">
+        <div class="practice-example good"><h3>Good practice</h3><p>Send only the context needed for this request, set <code>max_tokens</code> to limit answer length, and record token use and response time.</p></div>
+        <div class="practice-example bad"><h3>Avoid this</h3><p>Assume the API remembers earlier messages or that a chat subscription pays for separate API calls.</p></div>
+      </div>
+      <details><summary>Importance &amp; Trade-offs</summary><p>A chat website is convenient because the provider manages the chat experience. An API lets your team build repeatable features, but your application must keep and resend conversation history, enforce spending limits, handle errors, and track usage. Long histories add input tokens, and retries may add cost if the provider processes them. Set limits and review real usage before increasing traffic.</p></details>
+    </section>
+
+    <section class="lesson-card searchable">
+      <h2>14.2 Cost, Caching &amp; Pricing Reference Table (Verified Dec 2026)</h2>
+      <p>These are standard Claude API prices in US dollars per million tokens (MTok). Input includes all content sent to the model; output is the model’s answer. Each Batch API price pair is listed as input / output.</p>
+      <p>A cache write stores reusable input for five minutes or one hour. The write-price multipliers are relative to the base input rate. A later matching request is billed at the cache-read rate.</p>
+      <div class="table-wrap" role="region" aria-label="Claude API pricing table; scroll horizontally to compare all columns" tabindex="0">
+        <table class="pricing-table">
+          <caption>Claude API pricing in USD per MTok, checked 26 December 2026 against Anthropic’s pricing documentation.</caption>
+          <thead><tr><th scope="col">Model</th><th scope="col">Best Use</th><th scope="col">Base Input</th><th scope="col">Output (5×)</th><th scope="col">5m Cache Write (1.25×)</th><th scope="col">1h Cache Write (2×)</th><th scope="col">Cache Read</th><th scope="col">Batch API (50% Off)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Claude Haiku 5.5</strong><br>Up to 100,000 prompt tokens</td><td>Routing and classifying requests, code checks, extracting fields</td><td>$0.10</td><td>$0.50</td><td>$0.125</td><td>$0.20</td><td>$0.01 (0.1×)</td><td>$0.05 / $0.25</td></tr>
+            <tr><td><strong>Claude Sonnet 5.6</strong></td><td>Everyday coding, pull request reviews, balanced work</td><td>$2.00</td><td>$10.00</td><td>$2.50</td><td>$4.00</td><td>$0.10 (0.05×)</td><td>$1.00 / $5.00</td></tr>
+            <tr><td><strong>Claude Opus 5.6</strong></td><td>Complex design decisions, debugging across files</td><td>$4.00</td><td>$20.00</td><td>$5.00</td><td>$8.00</td><td>$0.20 (0.05×)</td><td>$2.00 / $10.00</td></tr>
+            <tr><td><strong>Claude Fable 5.2</strong></td><td>Hard multi-step reasoning, long-running agent tasks</td><td>$8.00</td><td>$40.00</td><td>$10.00</td><td>$16.00</td><td>$0.20 (0.025×)</td><td>$4.00 / $20.00</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>The per-token output rate is 5× the base input rate.</strong> Set <code>max_tokens</code> to limit answer length, and do not ask the model to reproduce files that do not need changes.</li>
+        <li><strong>Haiku requests over 100,000 input tokens:</strong> The rates become $0.50 input / $2.50 output for the entire request. The threshold includes input tokens read from or written to cache.</li>
+        <li><strong>Fast mode:</strong> Supported models can generate output faster, but at a higher price; fast mode cannot be used with the Batch API. For Opus 5.6 in the Anthropic-managed Claude Models on Google Cloud offering, rates are $8 input / $40 output per MTok—double the standard rates. The Google-managed offering sets its own prices.</li>
+      </ul>
+      <p>Check the current provider price list before shipping: model availability and rates can differ by provider, region, and account terms. See Anthropic’s <a href="https://platform.claude.com/docs/en/about-claude/pricing">pricing documentation</a>, <a href="https://platform.claude.com/docs/en/models/overview">model overview</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/fast-mode">fast mode guide</a>, and <a href="https://platform.claude.com/docs/en/build-with-claude/batch-processing">Batch API guide</a>.</p>
+      <details><summary>Importance &amp; Trade-offs</summary><p>Your bill depends on how many input and output tokens each request uses. Long prompts, long answers, retries, and faster processing can raise the cost. The Batch API processes requests in the background and cuts eligible token prices by 50%, but results are not immediate and fast mode is unavailable. Use it only for work that can wait. Set spending alerts and request limits, and review important outputs before acting on them.</p></details>
+    </section>
+
+    <section class="lesson-card searchable">
+      <h2>14.3 Prompt Caching Architecture (The #1 Savings Lever)</h2>
+      <p>Prompt caching can lower costs when several requests reuse the same opening text. Put instructions and reference material that stay the same at the beginning of the prompt, then put changing user input after them. This repeated opening is called a <strong>prefix</strong>. If the prefix changes, later requests may not be able to reuse the stored version.</p>
+      <pre><code>[1. System Prompt &amp; Coding Rules]   &lt;-- Static (Cached)
+[2. Architecture Map / Key Files]    &lt;-- Static (Cached)
+[3. Current User Request / Git Diff] &lt;-- Dynamic (Uncached)</code></pre>
+      <p>In the API request, <code>cache_control</code> marks the end of the reusable prefix. In this example it follows the architecture block, so the user message can change without changing the cached part. The five-minute cache is temporary:</p>
+      <pre><code>{
+  "model": "claude-sonnet-5-6",
+  "max_tokens": 512,
+  "system": [
+    {
+      "type": "text",
+      "text": "System prompt and coding rules..."
+    },
+    {
+      "type": "text",
+      "text": "Architecture map and key files...",
+      "cache_control": {
+        "type": "ephemeral",
+        "ttl": "5m"
+      }
+    }
+  ],
+  "messages": [
+    {
+      "role": "user",
+      "content": "Current user request and relevant git diff..."
+    }
+  ]
+}</code></pre>
+      <p>Choose the one-hour cache only when later requests are likely to reuse the same prompt during that hour. Its write price is higher than the five-minute option. A later matching request is a cache read, which costs less than sending the same text as new input. Caching saves money only when requests meet the provider’s current requirements and reuse the same prefix. See Anthropic’s <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">prompt caching guide</a> for current limits and details.</p>
+      <details><summary>Importance &amp; Trade-offs</summary><p>The first cache write costs more than ordinary input, and the stored text expires. Keep changing details after the cache boundary. Never put credentials in a prompt; include personal or sensitive information only when needed and allowed by your data rules. Measure cache writes and reads before assuming caching saves money.</p></details>
+    </section>
+
+    <section class="lesson-card searchable practice-task">
+      <h2>Your practice</h2>
+      <p><strong>Task:</strong> Sketch two requests that share the same project rules and architecture notes but have different user requests. Mark the reusable prefix, the changing content, and a <code>max_tokens</code> limit. List which input, output, cache-write, and cache-read prices apply, then use current provider rates to estimate the cost.</p>
+      <p><strong>You are done when:</strong> You can explain why each request needs its context, where the cache boundary belongs, and how output and cache limits help control cost.</p>
+    </section>
+    <nav class="lesson-pager" aria-label="Lesson navigation"><a href="automation.html"><span aria-hidden="true">←</span> Previous: Automate carefully</a><a href="models.html">Next: Choose a model <span aria-hidden="true">→</span></a></nav>
+    <footer><p>Claude Ops · Lesson 14 · <a href="../README.md">Project setup and maintenance</a></p></footer>
+  </main><script src="../app.js"></script>
+</body>
+</html>

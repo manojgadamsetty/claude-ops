@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node --check app.js",
+            "command": "node --check app.js && node --check theme.js",
             "timeout": 120
           }
         ]
@@ -27,7 +27,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node --check app.js",
+            "command": "node --check app.js && node --check theme.js",
             "timeout": 120
           }
         ]

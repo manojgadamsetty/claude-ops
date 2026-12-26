@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Choose a Claude model for the task and understand differences in quality, latency, and cost."><title>Choose a model — Claude Ops</title><script src="../theme.js"></script><link rel="stylesheet" href="../styles.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="../index.html">Claude Ops</a><button class="icon-button menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar"><span class="menu-icon" aria-hidden="true"></span><span class="sr-only">Open lessons menu</span></button><button class="icon-button" id="themeToggle" type="button" aria-label="Switch color theme">Theme</button></header>
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation"><nav id="courseNav" aria-label="Course lessons"></nav></aside><div class="backdrop" id="backdrop" hidden></div>
+  <main id="main" class="lesson-main">
+    <p class="breadcrumb"><a href="../index.html">All lessons</a> / Lesson 15</p>
+    <header class="module-hero"><p class="eyebrow">Lesson 15 of 15 · Choose the right tool</p><h1>Choose a model for the task</h1><p class="lede">Models make different trade-offs in speed, reasoning, and price. Start with the least costly model that can do the job, then move up only when the task needs it.</p></header>
+    <figure class="concept-diagram"><figcaption>Match model effort to task complexity, then check the result.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Simple and clear</strong><span>Try a faster, smaller model</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Typical coding</strong><span>Use a balanced general model</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Hard or ambiguous</strong><span>Use a stronger reasoning model</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Verify</strong><span>Tests and human review still matter</span></div></div></figure>
+    <figure class="concept-diagram lld-diagram"><figcaption>LLD · Choose the least costly model that meets the task’s reasoning and privacy needs.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Classify the task</strong><span>Complexity, impact, context size, and privacy</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Select a starting model</strong><span>Use the least costly capable option</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Give context and checks</strong><span>Relevant files, boundaries, and success evidence</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Evaluate the result</strong><span>Escalate only for a specific unresolved gap</span></div></div></figure>
+    <div class="search-wrap lesson-search"><label for="search">Search this lesson</label><div class="search-input"><input id="search" type="search" autocomplete="off" placeholder="Try “Haiku”, “latency”, or “cost”" aria-controls="searchStatus"><kbd>/</kbd></div><p id="searchStatus" role="status" aria-live="polite">4 lesson topics</p></div>
+    <section class="lesson-card searchable">
+      <h2>1. Use the task, not the model name, to decide</h2>
+      <div class="table-wrap"><table><thead><tr><th>Task shape</th><th>Good model to try first</th><th>Example</th><th>What to watch</th></tr></thead><tbody>
+        <tr><td>Small, clear, low-risk</td><td>Haiku or another fast/efficient option</td><td>Explain a short function, summarize a log, or fix a documentation typo.</td><td>Fast and economical for routine work; verify details if the answer affects code.</td></tr>
+        <tr><td>Everyday coding</td><td>Sonnet or a balanced general model</td><td>Fix a contained bug, add a test, or update one feature across a few files.</td><td>A useful default balance. Give exact files and tests rather than assuming the model knows the project.</td></tr>
+        <tr><td>Complex, ambiguous, high-impact</td><td>Opus or a stronger reasoning model</td><td>Compare architecture options or trace a subtle failure across boundaries.</td><td>May reason through more possibilities, but can still be wrong and may take longer or cost more.</td></tr>
+      </tbody></table></div>
+      <p>These names describe example Claude model families, not permanent guarantees. Available models, capabilities, pricing, and product limits change. Check the model picker and current provider pricing before a costly run.</p>
+    </section>
+    <section class="lesson-card searchable">
+      <h2>2. Learn what affects time and cost</h2>
+      <ul>
+        <li><strong>Task difficulty:</strong> more reasoning and alternatives usually require more work.</li>
+        <li><strong>Context size:</strong> long prompts and large files take longer to process and can use more input tokens.</li>
+        <li><strong>Answer length:</strong> a request for a long explanation or large patch takes longer to generate.</li>
+        <li><strong>Tool calls:</strong> reading files, running tests, and waiting for commands add time beyond model generation.</li>
+        <li><strong>Service load and limits:</strong> provider response times and subscription/API constraints can vary.</li>
+      </ul>
+      <p>A short question may finish in seconds; a coding task with several file reads, tool calls, and test runs can take minutes or longer. There is no reliable fixed time per model. For API billing, input/output tokens and model rates affect cost; subscriptions use their own usage limits. Check your account’s usage rather than estimating from elapsed time alone.</p>
+      <div class="practice-grid">
+        <div class="practice-example good"><h3>Good practice</h3><p>Use a fast model for a log summary. Use a balanced model for a small tested code change. Escalate a specific unresolved design or reasoning problem to a stronger model.</p></div>
+        <div class="practice-example bad"><h3>Avoid this</h3><p>Use the most expensive model for every typo, or switch models repeatedly without changing the prompt, evidence, or test.</p></div>
+      </div>
+    </section>
+    <section class="lesson-card searchable">
+      <h2>3. Ask a model to show its limits</h2>
+      <p>Do not choose a stronger model as a substitute for context. Give any model the relevant files, constraints, and a success check. If an answer is uncertain, ask what evidence is missing. For a high-impact change, use a capable model for analysis and a separate review/test step.</p>
+      <p><strong>Example:</strong> “Read <code>app.js</code> and the search markup in <code>index.html</code>. Explain the smallest safe fix for this failing behavior. Name the test you would run. Do not edit files yet.”</p>
+    </section>
+    <section class="lesson-card searchable practice-task">
+      <h2>4. Your practice</h2><p><strong>Task:</strong> Classify three tasks: summarize a build log; change one search behavior with a test; compare two competing cross-module designs. Pick a first model for each.</p><p><strong>Suggested answer:</strong> Fast/efficient for the summary, balanced for the contained implementation, stronger reasoning for the ambiguous design. Your actual choice should account for your available models, privacy rules, and budget.</p><p><strong>You are done when:</strong> You can explain why you chose each model and what evidence would make you change your choice.</p>
+    </section>
+    <nav class="lesson-pager" aria-label="Lesson navigation"><a href="production-apis.html"><span aria-hidden="true">←</span> Previous: Manage generative APIs</a><a href="../index.html">Back to all lessons <span aria-hidden="true">→</span></a></nav>
+    <footer><p>Claude Ops · Lesson 15 · <a href="../README.md">Project setup and maintenance</a></p></footer>
+  </main><script src="../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Install Claude Code and choose between terminal and VS Code workflows.">
+  <title>Choose your workspace — Claude Ops</title>
+  <script src="../theme.js"></script>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="../index.html">Claude Ops</a><button class="icon-button menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar"><span class="menu-icon" aria-hidden="true"></span><span class="sr-only">Open lessons menu</span></button><button class="icon-button" id="themeToggle" type="button" aria-label="Switch color theme">Theme</button></header>
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation"><nav id="courseNav" aria-label="Course lessons"></nav></aside><div class="backdrop" id="backdrop" hidden></div>
+  <main id="main" class="lesson-main">
+    <p class="breadcrumb"><a href="../index.html">All lessons</a> / Lesson 02</p>
+    <header class="module-hero"><p class="eyebrow">Lesson 02 of 14 · Set up</p><h1>Choose where to work</h1><p class="lede">The terminal and VS Code are two doors into Claude Code. Start with one, then choose the other when its strengths help your task.</p></header>
+    <figure class="concept-diagram"><figcaption>Both interfaces lead to the same basic loop: ask, inspect, verify.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Terminal or editor</strong><span>Choose the interface for the task</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Claude Code</strong><span>Reads context and proposes work</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Your review</strong><span>Inspect the diff and checks</span></div></div></figure>
+    <figure class="concept-diagram lld-diagram"><figcaption>LLD · Verify the installation and start with a read-only request.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Install from the official source</strong><span>Follow your organization’s software policy</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Check the CLI</strong><span>Run <code>claude --version</code></span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Open a trusted project</strong><span>Choose terminal or VS Code</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Ask, then inspect</strong><span>Explain one file; make no edits yet</span></div></div></figure>
+    <div class="search-wrap lesson-search"><label for="search">Search this lesson</label><div class="search-input"><input id="search" type="search" autocomplete="off" placeholder="Try “terminal” or “VS Code”" aria-controls="searchStatus"><kbd>/</kbd></div><p id="searchStatus" role="status" aria-live="polite">3 lesson topics</p></div>
+    <section class="lesson-card searchable">
+      <h2>1. Install Claude Code</h2>
+      <p>Use the command for your operating system. It downloads and runs the official installer, so check that you trust the source and follow your organization’s software policy.</p>
+      <div class="tabs" data-tab-group="install">
+        <div class="tab-list" role="tablist" aria-label="Operating system"><button role="tab" aria-selected="true" data-tab="unix">macOS / Linux / WSL</button><button role="tab" aria-selected="false" data-tab="windows">Windows PowerShell</button></div>
+        <div class="tab-panel" data-panel="unix"><pre><code>curl -fsSL https://claude.ai/install.sh | bash
+claude --version</code></pre></div>
+        <div class="tab-panel" data-panel="windows" hidden><pre><code>irm https://claude.ai/install.ps1 | iex
+claude --version</code></pre></div>
+      </div>
+      <p>For VS Code, install the Claude Code extension (ID <code>anthropic.claude-code</code>) and open a trusted workspace. Check your current extension listing for supported VS Code versions.</p>
+    </section>
+    <section class="lesson-card searchable">
+      <h2>2. Pick the interface for the job</h2>
+      <div class="table-wrap"><table><thead><tr><th>Use the terminal when…</th><th>Use VS Code when…</th></tr></thead><tbody><tr><td>You need to pipe logs, run repeatable commands, write scripts, or work in CI.</td><td>You want to inspect a visual diff, discuss selected files, or apply editor diagnostics.</td></tr></tbody></table></div>
+      <div class="practice-grid">
+        <div class="practice-example good"><h3>Good practice</h3><p>Open a small sample project and ask, “Explain this file. Do not edit anything.” Then find the file Claude described.</p></div>
+        <div class="practice-example bad"><h3>Avoid this</h3><p>Install into an unfamiliar production repository and immediately ask Claude to “clean everything up.”</p></div>
+      </div>
+    </section>
+    <section class="lesson-card searchable practice-task">
+      <h2>3. Your practice</h2><p><strong>Task:</strong> Open a non-critical project in your chosen interface and ask Claude to explain one file without editing.</p><p><strong>You are done when:</strong> You can locate the file and explain where to inspect any proposed changes.</p>
+    </section>
+    <nav class="lesson-pager" aria-label="Lesson navigation"><a href="setup.html"><span aria-hidden="true">←</span> Previous: Choose an account</a><a href="architecture.html">Next: Explain your codebase <span aria-hidden="true">→</span></a></nav>
+    <footer><p>Claude Ops · Lesson 02 · <a href="../README.md">Project setup and maintenance</a></p></footer>
+  </main><script src="../app.js"></script>
+</body>
+</html>

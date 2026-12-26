@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Check Claude’s claims and code changes against local evidence."><title>Verify the answer — Claude Ops</title><script src="../theme.js"></script><link rel="stylesheet" href="../styles.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="../index.html">Claude Ops</a><button class="icon-button menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar"><span class="menu-icon" aria-hidden="true"></span><span class="sr-only">Open lessons menu</span></button><button class="icon-button" id="themeToggle" type="button" aria-label="Switch color theme">Theme</button></header>
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation"><nav id="courseNav" aria-label="Course lessons"></nav></aside><div class="backdrop" id="backdrop" hidden></div>
+  <main id="main" class="lesson-main">
+    <p class="breadcrumb"><a href="../index.html">All lessons</a> / Lesson 11</p>
+    <header class="module-hero"><p class="eyebrow">Lesson 11 of 14 · Build trust with evidence</p><h1>Verify before you trust an answer</h1><p class="lede">Claude can produce a confident answer that is wrong. Treat suggestions as hypotheses until you check them against your code and tools.</p></header>
+    <figure class="concept-diagram"><figcaption>Trust grows from evidence collected at each step.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Suggestion</strong><span>Ask what evidence supports it</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Check</strong><span>Read source and run tests</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Review</strong><span>Inspect the diff yourself</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Decide</strong><span>Accept, revise, or reject</span></div></div></figure>
+    <figure class="concept-diagram lld-diagram"><figcaption>LLD · Verify the exact change rather than relying on a completion message.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Record expected behavior</strong><span>Restate the acceptance check</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Inspect the full diff</strong><span>Check scope, side effects, and generated files</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Run targeted checks</strong><span>Read command output and investigate failures</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Make a decision</strong><span>Accept, request a fix, or state what remains unknown</span></div></div></figure>
+    <div class="search-wrap lesson-search"><label for="search">Search this lesson</label><div class="search-input"><input id="search" type="search" autocomplete="off" placeholder="Try “test” or “evidence”" aria-controls="searchStatus"><kbd>/</kbd></div><p id="searchStatus" role="status" aria-live="polite">3 lesson topics</p></div>
+    <section class="lesson-card searchable">
+      <h2>1. Notice common warning signs</h2>
+      <div class="table-wrap"><table><thead><tr><th>Risky situation</th><th>Better response</th></tr></thead><tbody>
+        <tr><td>Claude guesses a package version or API.</td><td>Inspect the local manifest, lockfile, and source code.</td></tr>
+        <tr><td>The request says “fix everything.”</td><td>Name files, expected behavior, and constraints.</td></tr>
+        <tr><td>The conversation contains stale decisions.</td><td>Start fresh or summarize, then verify the summary.</td></tr>
+        <tr><td>No check was run after an edit.</td><td>Run the smallest relevant test and inspect the diff.</td></tr>
+      </tbody></table></div>
+    </section>
+    <section class="lesson-card searchable">
+      <h2>2. Use a simple verification loop</h2>
+      <ol><li>Ask Claude what it changed and why.</li><li>Read the complete diff yourself.</li><li>Run the project’s relevant test or syntax check.</li><li>Check failures instead of accepting a success claim.</li></ol>
+      <div class="practice-grid">
+        <div class="practice-example good"><h3>Good practice</h3><p>“Show the exact test command and output. If you could not run it, say why.” Then run it locally when needed.</p></div>
+        <div class="practice-example bad"><h3>Avoid this</h3><p>Merge a change because Claude says “all tests pass” without seeing which tests ran.</p></div>
+      </div>
+      <p>A passing test is evidence, not a complete proof. Also check requirements, accessibility, and behavior a test may not cover.</p>
+    </section>
+    <section class="lesson-card searchable practice-task">
+      <h2>3. Your practice</h2><p><strong>Task:</strong> Make one small change in a safe branch. Ask for a diff summary, inspect the diff, and run the relevant check.</p><p><strong>You are done when:</strong> You can explain the change, identify the evidence, and state what remains unverified.</p>
+    </section>
+    <nav class="lesson-pager" aria-label="Lesson navigation"><a href="prompting.html"><span aria-hidden="true">←</span> Previous: Write a clear request</a><a href="context.html">Next: Save useful decisions <span aria-hidden="true">→</span></a></nav>
+    <footer><p>Claude Ops · Lesson 11 · <a href="../README.md">Project setup and maintenance</a></p></footer>
+  </main><script src="../app.js"></script>
+</body>
+</html>

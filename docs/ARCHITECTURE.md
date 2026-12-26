@@ -8,38 +8,43 @@ Browser
   +-> index.html
   |     +-> styles.css
   |     +-> app.js
-  |     +-> templates/* (linked starter assets)
+  |     +-> modules/*.html
+  |           +-> shared styles.css and app.js
+  +-> templates/* (linked starter assets)
   |
   +-> GitHub Pages
         |
         +-> .github/workflows/pages.yml
               +-> scripts/validate.py
               +-> node --check app.js
+              +-> node --check theme.js
               +-> actions/upload-pages-artifact
               +-> actions/deploy-pages
 ```
 
 ## Entry points
-- `index.html` - user-facing document and all manual sections
+- `index.html` - start guide, first exercise, and clickable project workflow
+- `modules/*.html` - fifteen independently addressable lesson pages
 - `app.js` - browser behavior and DOM enhancement
-- `scripts/validate.py` - standard-library-only link, anchor, JSON, and starter-template checks
+- `scripts/validate.py` - standard-library-only checks for page links, anchors, examples, JSON, and starter files
 - `.github/workflows/pages.yml` - deployment entry point
 
 ## Modules and ownership
 | Area | Owns | Public contract |
 |---|---|---|
-| Content | `index.html`, section copy, starter links | Heading IDs and section anchors |
-| Presentation | `styles.css` | CSS variables and responsive states |
-| Interaction | `app.js` | DOM elements and keyboard behavior |
+| Course content | `index.html`, `modules/*.html` | Page filenames, lesson order, diagrams, practice examples |
+| Presentation | `styles.css` | CSS variables, responsive states, diagrams, and page transitions |
+| Theme startup | `theme.js` | Apply saved/system theme before CSS paints |
+| Interaction | `app.js` | Navigation, search, copy, tabs, theme toggle, and mobile behavior |
 | Templates | `templates/` | Standalone copyable configuration examples |
 | Validation | `scripts/validate.py` | Local and CI checks; no third-party Python modules |
 | Repository automation | `.github/` | GitHub Pages and Copilot instructions |
 
 ## Data flow
 1. GitHub Pages serves static files from the repository root.
-2. `index.html` loads `styles.css` and `app.js`.
-3. `app.js` progressively enhances search, tabs, copy actions, theme, and mobile TOC.
-4. Templates remain normal static files and are never imported at runtime.
+2. The home page and each lesson load `theme.js` before `styles.css` to avoid a theme flash.
+3. `app.js` builds the shared sidebar from lesson filenames and progressively enhances search, tabs, copy actions, theme, and the mobile drawer.
+4. Each lesson is a normal HTML file; navigation works with relative paths and no build output.
 5. Pages CI runs the Python validator and JavaScript syntax check before publishing.
 
 ## Key invariants
@@ -47,10 +52,12 @@ Browser
 - Relative links do not depend on a build output directory.
 - No external network dependency is required to render or search the manual.
 - Theme choice persists in `localStorage`; system preference is used for the initial value.
-- Search filters sections but never alters the DOM text or source.
+- Search filters local lesson topics or the five home-page workflow steps; it never alters source content.
+- Every lesson includes a low-level flow that traces its topic through concrete actions or decisions.
+- Every module page has one practical example, one bad-practice example, and an exercise.
 
 ## Do not touch
-- The 13 section IDs unless navigation is updated in the same change.
+- Module filenames unless the home cards, dynamic sidebar, lesson count, and previous/next links are updated together.
 - The monochrome palette or external-dependency-free constraint without an explicit requirement.
 - `.env`, credentials, acceptance tests, or hard-reset/clean Git operations.
 - The Pages workflow deployment permissions unless deployment behavior changes.

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Understand Claude Code instructions, skills, hooks, permissions, and external tools."><title>Instructions and safeguards — Claude Ops</title><script src="../theme.js"></script><link rel="stylesheet" href="../styles.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="../index.html">Claude Ops</a><button class="icon-button menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar"><span class="menu-icon" aria-hidden="true"></span><span class="sr-only">Open lessons menu</span></button><button class="icon-button" id="themeToggle" type="button" aria-label="Switch color theme">Theme</button></header>
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation"><nav id="courseNav" aria-label="Course lessons"></nav></aside><div class="backdrop" id="backdrop" hidden></div>
+  <main id="main" class="lesson-main">
+    <p class="breadcrumb"><a href="../index.html">All lessons</a> / Lesson 05</p>
+    <header class="module-hero"><p class="eyebrow">Lesson 05 of 14 · Give guidance safely</p><h1>Instructions and safeguards</h1><p class="lede">Instructions tell Claude what you want. Safeguards limit what it can do. Use both when a mistake could affect important files or data.</p></header>
+    <figure class="concept-diagram"><figcaption>Guidance explains the job; checks and permissions reduce the risk.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Instructions</strong><span>Explain goal and conventions</span></div><span class="flow-arrow" aria-hidden="true">+</span><div class="flow-node"><strong>Guardrails</strong><span>Restrict or check actions</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Safer work</strong><span>Review output and test</span></div></div></figure>
+    <figure class="concept-diagram lld-diagram"><figcaption>LLD · Pick a control for one concrete risk, then prove it works safely.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Describe the risk</strong><span>What could go wrong and where?</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Choose a control</strong><span>Instruction, hook, permission, or sandbox</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Test safely</strong><span>Use a non-production example</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Inspect the result</strong><span>Confirm the rule allows good work and blocks the risk</span></div></div></figure>
+    <div class="search-wrap lesson-search"><label for="search">Search this lesson</label><div class="search-input"><input id="search" type="search" autocomplete="off" placeholder="Try “permissions” or “hooks”" aria-controls="searchStatus"><kbd>/</kbd></div><p id="searchStatus" role="status" aria-live="polite">3 lesson topics</p></div>
+    <section class="lesson-card searchable">
+      <h2>1. Pick the right building block</h2>
+      <div class="table-wrap"><table><thead><tr><th>Tool</th><th>What it does</th><th>Example use</th></tr></thead><tbody>
+        <tr><td><code>CLAUDE.md</code></td><td>Gives the project’s general instructions.</td><td>Explain test commands and folder layout.</td></tr>
+        <tr><td><code>.claude/rules/</code></td><td>Provides extra instructions for a project or path.</td><td>Describe rules for files under a package.</td></tr>
+        <tr><td>Skill</td><td>Stores a reusable procedure.</td><td>Review a change using the team checklist.</td></tr>
+        <tr><td>Agent</td><td>Assigns a bounded task to a separate helper.</td><td>Ask for a read-only review of a diff.</td></tr>
+        <tr><td>Hook</td><td>Runs a command at a configured event.</td><td>Run a syntax check after editing.</td></tr>
+        <tr><td>Permission / sandbox</td><td>Allows or blocks tool actions.</td><td>Prevent access to secrets or outside writes.</td></tr>
+        <tr><td>MCP</td><td>Connects external tools or services.</td><td>Search a team issue tracker.</td></tr>
+      </tbody></table></div>
+      <p>Instructions and skills guide behavior but are not a security lock. A hook checks a condition; a permission or sandbox can restrict an action. Tool support and configuration syntax can vary—test rules in a safe project.</p>
+    </section>
+    <section class="lesson-card searchable">
+      <h2>2. Separate a request from a rule</h2>
+      <div class="practice-grid">
+        <div class="practice-example good"><h3>Good practice</h3><p><strong>Instruction:</strong> “Run <code>node --check app.js</code> after JavaScript edits.”<br><strong>Enforcement:</strong> Configure a hook to run that command.</p></div>
+        <div class="practice-example bad"><h3>Avoid this</h3><p>“Never read secrets” only in prose, then assuming the computer will prevent every secret-file read.</p></div>
+      </div>
+      <p>Start with simple instructions. Add a hook or deny rule only for a concrete repeated risk, and make sure the rule does not block normal work.</p>
+    </section>
+    <section class="lesson-card searchable practice-task">
+      <h2>3. Your practice</h2><p><strong>Task:</strong> Add one useful command to your project instructions, then identify one action you would restrict with a permission rule.</p><p><strong>You are done when:</strong> You can explain which part is guidance and which part actually blocks or checks an action.</p>
+    </section>
+    <nav class="lesson-pager" aria-label="Lesson navigation"><a href="memory.html"><span aria-hidden="true">←</span> Previous: Focus the conversation</a><a href="skills.html">Next: Reusable skills <span aria-hidden="true">→</span></a></nav>
+    <footer><p>Claude Ops · Lesson 05 · <a href="../README.md">Project setup and maintenance</a></p></footer>
+  </main><script src="../app.js"></script>
+</body>
+</html>

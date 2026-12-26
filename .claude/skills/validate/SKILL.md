@@ -10,7 +10,7 @@ Run the smallest complete verification for this dependency-free static site.
 
 ## Workflow
 1. Run `python3 scripts/validate.py`.
-2. Run `node --check app.js`.
+2. Run `node --check app.js && node --check theme.js`.
 3. Start `python3 -m http.server 4173 --bind 127.0.0.1`.
 4. Request `/`, `/styles.css`, `/app.js`, and at least one template.
 5. Stop the verification server.

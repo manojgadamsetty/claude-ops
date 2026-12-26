@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Connect Claude Code to external tools using MCP with safe scopes and secrets."><title>Connect external tools — Claude Ops</title><script src="../theme.js"></script><link rel="stylesheet" href="../styles.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="../index.html">Claude Ops</a><button class="icon-button menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar"><span class="menu-icon" aria-hidden="true"></span><span class="sr-only">Open lessons menu</span></button><button class="icon-button" id="themeToggle" type="button" aria-label="Switch color theme">Theme</button></header>
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation"><nav id="courseNav" aria-label="Course lessons"></nav></aside><div class="backdrop" id="backdrop" hidden></div>
+  <main id="main" class="lesson-main">
+    <p class="breadcrumb"><a href="../index.html">All lessons</a> / Lesson 08</p>
+    <header class="module-hero"><p class="eyebrow">Lesson 08 of 14 · Connect tools</p><h1>Connect external tools with MCP</h1><p class="lede">MCP is a standard way to let Claude use tools from another service. A connection may read or change real data, so connect only tools you need.</p></header>
+    <figure class="concept-diagram"><figcaption>The server is a bridge; credentials should come from the environment, not committed text.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Claude Code</strong><span>Requests a tool action</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>MCP server</strong><span>Uses configured access</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>External service</strong><span>Returns data or performs an action</span></div></div></figure>
+    <figure class="concept-diagram lld-diagram"><figcaption>LLD · Connect only the service and tools needed for the current task.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Name the information</strong><span>What does this task need from outside the project?</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Select server and scope</strong><span>Use an approved connection with minimum access</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Provide credentials safely</strong><span>Resolve an environment placeholder at startup</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Inspect the result</strong><span>Review tool actions and returned data</span></div></div></figure>
+    <div class="search-wrap lesson-search"><label for="search">Search this lesson</label><div class="search-input"><input id="search" type="search" autocomplete="off" placeholder="Try “scope” or “secret”" aria-controls="searchStatus"><kbd>/</kbd></div><p id="searchStatus" role="status" aria-live="polite">3 lesson topics</p></div>
+    <section class="lesson-card searchable">
+      <h2>1. Choose a connection type and scope</h2>
+      <p>Remote HTTP connects to a service over the network. Local stdio starts a program on your computer. Use local scope for a private machine/project setup, project scope when the team shares a server definition, and user scope for a personal tool across repositories.</p>
+      <div class="table-wrap"><table><thead><tr><th>Scope</th><th>Stored in</th><th>Use when</th></tr></thead><tbody>
+        <tr><td>Local</td><td>Claude-managed local state</td><td>Only your computer and this project should use it.</td></tr>
+        <tr><td>Project</td><td><code>.mcp.json</code> in the repository</td><td>Teammates share the server definition.</td></tr>
+        <tr><td>User</td><td>Your Claude user configuration</td><td>You want a tool across your repositories.</td></tr>
+      </tbody></table></div>
+      <pre><code>claude mcp add --transport http &lt;name&gt; &lt;url&gt;
+claude mcp list
+claude mcp remove &lt;name&gt;</code></pre>
+    </section>
+    <section class="lesson-card searchable">
+      <h2>2. Match the MCP connection to the task</h2>
+      <p>Connect a server only when it provides data or actions Claude cannot already get from the current files and commands. Ask your administrator which approved server and permission scope to use.</p>
+      <div class="table-wrap"><table><thead><tr><th>Task</th><th>Useful MCP connection</th><th>Start with</th></tr></thead><tbody>
+        <tr><td>Find an issue, review a pull request, or inspect repository metadata</td><td>Git hosting (for example, GitHub)</td><td>Read access to the specific repositories; add write access only for a defined action.</td></tr>
+        <tr><td>Investigate an error from a service</td><td>Observability (for example, Sentry or a log-search service)</td><td>Read-only access to the relevant project and time range.</td></tr>
+        <tr><td>Look up internal runbooks or product docs</td><td>Documentation or knowledge-base search</td><td>Search/read access to approved spaces, not every company drive.</td></tr>
+        <tr><td>Inspect application records</td><td>Database connector</td><td>Development or staging database; read-only account and limited schemas.</td></tr>
+        <tr><td>Find a team decision or conversation</td><td>Chat/search integration</td><td>Read-only search with narrow workspace/channel access.</td></tr>
+        <tr><td>Inspect cloud resources</td><td>Cloud-provider connector</td><td>Read-only inventory. Keep deploy, delete, and IAM changes behind separate review.</td></tr>
+      </tbody></table></div>
+      <p>For local file edits, a test run, or a one-off Git command, use the project files or CLI instead. An MCP server adds setup, access, and tool descriptions to maintain.</p>
+    </section>
+    <section class="lesson-card searchable">
+      <h2>3. Put credentials in a secret store—not in the repo</h2>
+      <p><code>.mcp.json</code> is a shared server description. It can refer to an environment variable, but the actual secret should be supplied by an approved secret manager or local credential mechanism when Claude Code starts.</p>
+      <figure class="concept-diagram">
+        <figcaption>Credential flow · The secret value stays outside the tracked project files.</figcaption>
+        <div class="flow-diagram"><div class="flow-node"><strong>Keychain / secret manager</strong><span>Stores the private value</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Process environment</strong><span>Provides a variable at launch</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>.mcp.json</strong><span>Names ${INTERNAL_API_KEY}; no secret value</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>MCP server</strong><span>Receives the resolved value</span></div></div>
+      </figure>
+      <p>Claude Code resolves the placeholder when starting the server. In this example, replace <code>approved-server-command</code> and its arguments with the command for your organization’s approved MCP server.</p>
+      <pre><code>{
+  "mcpServers": {
+    "internal-docs": {
+      "type": "stdio",
+      "command": "approved-server-command",
+      "args": [],
+      "env": {
+        "SERVICE_TOKEN": "${INTERNAL_API_KEY}"
+      }
+    }
+  }
+}</code></pre>
+      <ul>
+        <li><strong>Shared project setup:</strong> commit the placeholder/configuration to <code>.mcp.json</code>; each developer obtains their own approved credential.</li>
+        <li><strong>Local development:</strong> use an OS keychain or company secret manager to inject the variable into the Claude Code process. A <code>.env</code> file is plain text, is not automatically loaded by Claude Code, and is not a secret vault.</li>
+        <li><strong>Claude-managed user state:</strong> use the supported CLI or UI to add/remove user or local servers. Do not hand-edit <code>~/.claude.json</code> or assume it is encrypted credential storage.</li>
+        <li><strong>CI:</strong> use the CI platform’s secret store and expose only the required variable to the specific job.</li>
+      </ul>
+      <div class="practice-grid">
+        <div class="practice-example good"><h3>Good practice</h3><p>Use a short-lived, read-only token for staging. Confirm the connected account with the service’s access screen and run <code>claude mcp list</code>.</p></div>
+        <div class="practice-example bad"><h3>Avoid this</h3><p>Paste a token into <code>.mcp.json</code>, <code>CLAUDE.md</code>, a prompt, a screenshot, or a shell command that will be saved in history.</p></div>
+      </div>
+      <p>If a credential is accidentally exposed, revoke/rotate it and follow your organization’s incident process. Tool descriptions can also take up context; disable integrations you do not need for the current task.</p>
+    </section>
+    <section class="lesson-card searchable practice-task">
+      <h2>4. Your practice</h2><p><strong>Task:</strong> Pick one task from the table. Name an approved connector, the minimum permission it needs, and where its credential will come from.</p><p><strong>You are done when:</strong> You can explain who can use the connection, whether it can write data, and where the secret value is stored. If you do not have an approved service, do not create credentials just for practice.</p>
+    </section>
+    <nav class="lesson-pager" aria-label="Lesson navigation"><a href="commands.html"><span aria-hidden="true">←</span> Previous: Slash commands</a><a href="modes.html">Next: Choose an action level <span aria-hidden="true">→</span></a></nav>
+    <footer><p>Claude Ops · Lesson 08 · <a href="../README.md">Project setup and maintenance</a></p></footer>
+  </main><script src="../app.js"></script>
+</body>
+</html>

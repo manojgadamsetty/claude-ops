@@ -19,6 +19,7 @@
 - Run the smallest relevant test first, then the full validation command.
 - Do not edit generated directories, dependency lock content, secrets, or acceptance tests.
 - Read the existing source and lockfiles before choosing an API or dependency.
+- Before planning or editing, ask the user to resolve any material ambiguity; wait for answers instead of guessing. If the request is clear, briefly confirm the goal and proceed.
 
 ## Architecture
 - Read `docs/ARCHITECTURE.md` before multi-file or cross-layer changes.

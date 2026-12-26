@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Keep architecture decisions and debugging notes useful beyond the chat."><title>Save useful decisions — Claude Ops</title><script src="../theme.js"></script><link rel="stylesheet" href="../styles.css"></head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar"><a class="brand" href="../index.html">Claude Ops</a><button class="icon-button menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar"><span class="menu-icon" aria-hidden="true"></span><span class="sr-only">Open lessons menu</span></button><button class="icon-button" id="themeToggle" type="button" aria-label="Switch color theme">Theme</button></header>
+  <aside class="sidebar" id="sidebar" aria-label="Course navigation"><nav id="courseNav" aria-label="Course lessons"></nav></aside><div class="backdrop" id="backdrop" hidden></div>
+  <main id="main" class="lesson-main">
+    <p class="breadcrumb"><a href="../index.html">All lessons</a> / Lesson 12</p>
+    <header class="module-hero"><p class="eyebrow">Lesson 12 of 14 · Keep what matters</p><h1>Save decisions for future work</h1><p class="lede">A chat is temporary. A reviewed note in the repository can help the next engineer understand why the system works this way.</p></header>
+    <figure class="concept-diagram"><figcaption>Capture durable knowledge once, then link to it when it is useful.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Experience</strong><span>Decision or incident</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Reviewed note</strong><span>Decision, reason, date</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Future task</strong><span>Reference only when relevant</span></div></div></figure>
+    <figure class="concept-diagram lld-diagram"><figcaption>LLD · Turn one verified decision into a short note that future work can reference.</figcaption><div class="flow-diagram"><div class="flow-node"><strong>Capture the event</strong><span>Decision, incident, or recurring question</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Verify facts</strong><span>Separate evidence from assumptions</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Write the note</strong><span>Context, choice, reason, alternatives, date</span></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-node"><strong>Review and link</strong><span>Put it in team docs and reference it when relevant</span></div></div></figure>
+    <div class="search-wrap lesson-search"><label for="search">Search this lesson</label><div class="search-input"><input id="search" type="search" autocomplete="off" placeholder="Try “ADR” or “notes”" aria-controls="searchStatus"><kbd>/</kbd></div><p id="searchStatus" role="status" aria-live="polite">3 lesson topics</p></div>
+    <section class="lesson-card searchable">
+      <h2>1. Save durable knowledge, not chat transcripts</h2>
+      <p>An architecture decision record (ADR) explains a decision, why it was made, and the alternatives considered. A post-mortem records an incident and the steps that prevent a repeat. Keep notes short and based on evidence.</p>
+      <div class="practice-grid">
+        <div class="practice-example good"><h3>Useful note</h3><p>Context: why change was needed. Decision: what was chosen. Reason: constraints and trade-offs. Date and owner: who can answer questions.</p></div>
+        <div class="practice-example bad"><h3>Unhelpful note</h3><p>A raw chat transcript with no decision, date, verification, or distinction between facts and guesses.</p></div>
+      </div>
+    </section>
+    <section class="lesson-card searchable">
+      <h2>2. Choose where the note belongs</h2>
+      <ul><li>Store team-approved decisions in a reviewed <code>docs/</code> folder.</li><li>Use Obsidian if you like local Markdown files and links such as <code>[[service-map]]</code>.</li><li>Capture quick ideas in Apple Notes, then move durable team knowledge into reviewed project docs.</li></ul>
+      <p>Claude does not automatically know a note exists. Refer to the file when it matters, for example <code>@docs/context/adr-001.md</code>. Never commit private or sensitive notes without permission.</p>
+    </section>
+    <section class="lesson-card searchable practice-task">
+      <h2>3. Your practice</h2><p><strong>Task:</strong> Write a five-line decision note: context, decision, reason, alternatives, and date. Ask a teammate whether they can understand it without the original chat.</p><p><strong>You are done when:</strong> The note separates verified facts from assumptions and can be found by its topic.</p>
+    </section>
+    <nav class="lesson-pager" aria-label="Lesson navigation"><a href="verification.html"><span aria-hidden="true">←</span> Previous: Verify the answer</a><a href="automation.html">Next: Automate carefully <span aria-hidden="true">→</span></a></nav>
+    <footer><p>Claude Ops · Lesson 12 · <a href="../README.md">Project setup and maintenance</a></p></footer>
+  </main><script src="../app.js"></script>
+</body>
+</html>
