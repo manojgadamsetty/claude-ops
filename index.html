@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A beginner-friendly learning guide to using Claude and Claude Code for software engineering.">
+  <title>Claude Ops — Beginner Engineering Guide</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#setup" aria-label="Claude Ops home">Claude Ops</a>
+    <button class="icon-button menu-button" id="menuButton" type="button" aria-expanded="false" aria-controls="sidebar">
+      <span class="menu-icon" aria-hidden="true"></span><span class="sr-only">Open table of contents</span>
+    </button>
+    <label class="theme-control">
+      <span class="sr-only">Color theme</span>
+      <button class="icon-button" id="themeToggle" type="button" aria-label="Switch to dark theme">Dark</button>
+    </label>
+  </header>
+
+  <aside class="sidebar" id="sidebar" aria-label="Table of contents">
+    <nav>
+      <p class="nav-label">Learning Path</p>
+      <ol>
+        <li><a href="#setup"><span>01</span> Choose how to use Claude</a></li>
+        <li><a href="#clients"><span>02</span> Choose your workspace</a></li>
+        <li><a href="#architecture"><span>03</span> Explain your codebase</a></li>
+        <li><a href="#memory"><span>04</span> Focus the conversation</a></li>
+        <li><a href="#building-blocks"><span>05</span> Instructions &amp; safeguards</a></li>
+        <li><a href="#skills"><span>06</span> Reusable skills</a></li>
+        <li><a href="#commands"><span>07</span> Slash commands</a></li>
+        <li><a href="#mcp"><span>08</span> Connect external tools</a></li>
+        <li><a href="#modes"><span>09</span> Choose the action level</a></li>
+        <li><a href="#prompting"><span>10</span> Write a clear request</a></li>
+        <li><a href="#hallucinations"><span>11</span> Verify the answer</a></li>
+        <li><a href="#context"><span>12</span> Save useful decisions</a></li>
+        <li><a href="#workflows"><span>13</span> Automate (advanced)</a></li>
+      </ol>
+    </nav>
+  </aside>
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <main id="main">
+    <section class="hero searchable" data-search>
+      <p class="eyebrow">A beginner-friendly learning path</p>
+      <h1>Learn Claude for software engineering</h1>
+      <p class="lede">Start with the basics, practise on a small task, then add tools and automation. You do not need to know Claude Code before you begin.</p>
+      <div class="learning-start">
+        <h2>How to use this guide</h2>
+        <ol>
+          <li><a href="#setup">Get oriented</a><span>Choose an account and install a way to work.</span></li>
+          <li><a href="#architecture">Work safely in a repository</a><span>Give Claude useful context and review every change.</span></li>
+          <li><a href="#prompting">Practise a good request</a><span>Try one small, testable task before exploring advanced tools.</span></li>
+          <li><a href="#workflows">Automate later</a><span>Use hooks, MCP, and CI only after the basic loop makes sense.</span></li>
+        </ol>
+      </div>
+      <p class="beginner-note"><strong>New to this?</strong> Read sections 1–3, then try the exercise in section 10. Treat sections 7–9 and 13 as reference material until you need them.</p>
+      <div class="search-wrap">
+        <label for="search">Search the manual</label>
+        <div class="search-input">
+          <input id="search" type="search" autocomplete="off" placeholder="Try “hooks”, “MCP”, or “Plan mode”" aria-controls="searchStatus">
+          <kbd>/</kbd>
+        </div>
+        <p id="searchStatus" role="status" aria-live="polite">13 sections</p>
+      </div>
+    </section>
+
+    <section id="setup" class="section searchable" data-search>
+      <div class="section-heading"><span>01</span><h2>Choose how to use Claude</h2></div>
+      <p class="lesson-intro"><strong>Plain English:</strong> First choose how you will pay for Claude. A subscription is like a monthly pass; API usage is like a meter that charges for what you use. Claude Code is the coding tool, not a separate model.</p>
+      <p><strong>Why this matters:</strong> Your choice affects how much you can use Claude, how costs are controlled, and what company rules apply. You can change your approach later; a beginner does not need a local model or cloud account to learn.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Option</th><th>Price / limits</th><th>Includes</th><th>Primary trade-off</th></tr></thead>
+        <tbody>
+          <tr><td>Free</td><td>$0</td><td>Web, desktop, and mobile chat</td><td>No Claude Code or Opus access; variable chat limits</td></tr>
+          <tr><td>Pro</td><td>About $20/mo</td><td>Higher Claude limits and Claude Code access</td><td>Predictable billing; 5-hour/weekly reset ceilings</td></tr>
+          <tr><td>Max</td><td>About $100/mo</td><td>More capacity than Pro</td><td>Flat spend, but possible 5-hour/weekly throttling</td></tr>
+          <tr><td>Ultra</td><td>Highest tier</td><td>Maximum interactive and agent capacity</td><td>Highest quota and cost; still a flat-billing ceiling</td></tr>
+          <tr><td>API / Cloud</td><td>Console / Bedrock / Foundry / Cloud pay-per-token</td><td>CI, automation, API billing controls</td><td>No 5-hour lockouts, but usage spikes and model spikes can surprise finance</td></tr>
+          <tr><td>Local / Hybrid</td><td>Local compute plus optional API/subscription</td><td>Claude Code locally; local models for routine sub-tasks</td><td>Lower routine cost and more privacy; weaker local models and operational overhead</td></tr>
+        </tbody>
+      </table></div>
+      <p class="beginner-note">Prices, plan names, features, and usage limits can change. Check the current terms for your account before choosing or purchasing.</p>
+      <p class="practice"><strong>Try it:</strong> If you are learning interactively, start with the account or subscription your organization already provides. Ask your manager before adding a personal API key to work.</p>
+      <details><summary>Trade-offs and a quick check</summary><p>Subscriptions make monthly spend easier to predict but can have usage limits. API billing is flexible but needs a budget and monitoring. Local models can help with routine work, but output quality varies. <strong>Check:</strong> Can you name who pays and what limit applies before you start?</p></details>
+    </section>
+
+    <section id="clients" class="section searchable" data-search>
+      <div class="section-heading"><span>02</span><h2>Choose where to work: terminal or VS Code</h2></div>
+      <p class="lesson-intro"><strong>Plain English:</strong> Both are ways to work with Claude Code. The terminal is a text window for commands; the VS Code extension puts Claude beside your files and code editor. Start with whichever your team supports.</p>
+      <div class="tabs" data-tab-group="install">
+        <div class="tab-list" role="tablist" aria-label="Native install platform"><button role="tab" aria-selected="true" data-tab="unix">macOS / Linux / WSL</button><button role="tab" aria-selected="false" data-tab="windows">Windows PowerShell</button></div>
+        <div class="tab-panel" data-panel="unix"><pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre></div>
+        <div class="tab-panel" data-panel="windows" hidden><pre><code>irm https://claude.ai/install.ps1 | iex</code></pre></div>
+      </div>
+      <h3>VS Code extension</h3>
+      <p>In VS Code, install the extension with ID <code>anthropic.claude-code</code>. It requires VS Code 1.94.0 or newer and a trusted workspace. Follow the sign-in prompts. The extension can show proposed changes beside your code.</p>
+      <div class="table-wrap"><table><thead><tr><th>Terminal CLI</th><th>VS Code extension</th></tr></thead><tbody><tr><td>Piping logs and command output, CI/CD, scripting, CLI-only flags, worktrees</td><td>Visual diffs, Plan mode comments, <code>@file</code> mentions, screenshots, linter fixes</td></tr></tbody></table></div>
+      <p class="practice"><strong>First run:</strong> After installation, open a sample or non-critical repository and ask Claude to explain one file. Do not begin by asking it to rewrite the project.</p>
+      <details><summary>Trade-offs and a quick check</summary><p>The terminal is strong for repeatable commands and automation. VS Code makes it easier to inspect file changes. In either interface, review the diff before accepting edits. <strong>Check:</strong> Can you find where proposed file changes are shown?</p></details>
+    </section>
+
+    <section id="architecture" class="section searchable" data-search>
+      <div class="section-heading"><span>03</span><h2>Help Claude understand your codebase</h2></div>
+      <p class="lesson-intro"><strong>Plain English:</strong> A repository is a project’s folder of code and instructions. An architecture map is its “you are here” sign: it explains where to look and which parts should talk to each other.</p>
+      <p><strong>Why it matters:</strong> Without a map, Claude may guess where a change belongs, read unrelated files, or duplicate an existing helper. In a large project, a small change in the wrong layer can cause a wider failure.</p>
+      <h3>The 2-Layer Map Pattern</h3>
+      <ol>
+        <li><strong>Root <code>CLAUDE.md</code> (under 200 lines):</strong> exact build/test commands, repo layout, engineering conventions, and one-line pointers to module documentation.</li>
+        <li><strong><code>docs/ARCHITECTURE.md</code> (on demand):</strong> topology, request/data flow, entry points, bounded contexts, contracts, invariants, and high-blast-radius zones. Load via <code>@docs/ARCHITECTURE.md</code> or scoped nested rules.</li>
+      </ol>
+      <h3>Map a legacy repository in Plan Mode</h3>
+      <pre><code>Before editing any files, remain in read-only Plan Mode.
+Trace entry points, routes, schemas, module boundaries, external integrations,
+and shared contracts. Draft docs/ARCHITECTURE.md with:
+1. ASCII topology/dependency graph
+2. Request and data flow
+3. Entry points and bounded contexts
+4. Key types/contracts and invariants
+5. "Do not touch" zones and high-blast-radius components
+Do not invent an invariant; mark uncertain findings as "VERIFY".
+Write only the draft Markdown plan, then stop for human review.</code></pre>
+      <p>For a monorepo (one repository containing multiple services or apps), add focused instructions near each package, such as <code>services/billing/CLAUDE.md</code>. Keep the root file short and link to deeper explanations.</p>
+      <p class="practice"><strong>Try it:</strong> Before asking for an edit, ask Claude to locate the page entry point, explain which file controls its behavior, and name the test or check that covers it. Verify its answer by opening those files yourself.</p>
+      <details><summary>Trade-offs and a quick check</summary><p>A map takes time to write and can become outdated. Keep it useful by updating it in the same change that moves modules or changes their responsibilities. <strong>Check:</strong> Does the map point to real files, and does it say what must not be changed casually?</p></details>
+    </section>
+
+    <section id="memory" class="section searchable" data-search>
+      <div class="section-heading"><span>04</span><h2>Keep the conversation focused</h2></div>
+      <p class="lesson-intro"><strong>Plain English:</strong> A conversation has a working memory called its context. Claude uses that memory to answer, so a long conversation can become slower, more expensive, or harder to steer.</p>
+      <p>A <strong>token</strong> is a small piece of text the model reads or writes. Instructions and files use tokens from the conversation’s working memory, called the <strong>context window</strong>. Exact sizes depend on your model, tools, and project; treat token counts and cost estimates as measurements, not fixed promises.</p>
+      <div class="table-wrap"><table><thead><tr><th>Control</th><th>Use it when</th><th>Cost</th></tr></thead><tbody>
+        <tr><td><code>/clear</code></td><td>The task or domain is unrelated</td><td>Wipes session history to zero</td></tr>
+        <tr><td><code>/compact [focus]</code></td><td>The task continues and details must survive</td><td>Summarizes around 60–80% context</td></tr>
+        <tr><td><code>/context</code></td><td>Context bloat is suspected</td><td>Shows loaded context composition</td></tr>
+        <tr><td><code>/usage</code> or <code>/cost</code></td><td>Spend or quota needs inspection</td><td>Shows usage/cost information</td></tr>
+      </tbody></table></div>
+      <h3>Choose a model only when needed</h3>
+      <ul>
+        <li><strong>Haiku:</strong> often a good fit for a quick summary or routine task.</li>
+        <li><strong>Sonnet:</strong> often a balanced starting point for everyday coding.</li>
+        <li><strong>Opus:</strong> consider it for a difficult design or debugging problem.</li>
+      </ul>
+      <p>Models have different speed, capability, and price. These are examples, not guarantees; names and availability change, so check your account and use the least costly model that can do the job well.</p>
+      <p>Optional optimizations: prompt caching may reduce the cost of reusing unchanged instructions, and a command-line tool such as <code>gh</code> may be simpler than connecting an MCP server for a one-off operation. Their availability and savings depend on your setup.</p>
+      <p class="practice"><strong>Try it:</strong> Finish a task, then start an unrelated one with <code>/clear</code>. For a task that must continue, use <code>/compact</code> and state what the summary must preserve, such as “keep the failing test and files changed.”</p>
+      <details><summary>Trade-offs and a quick check</summary><p>Clearing loses conversational details; compacting may omit something important. Save essential decisions in the repository or restate them after compacting. <strong>Check:</strong> If a fresh teammate could not continue from your compacted summary, add the missing facts or start clean.</p></details>
+    </section>
+
+    <section id="building-blocks" class="section searchable" data-search>
+      <div class="section-heading"><span>05</span><h2>Give instructions and set safeguards</h2></div>
+      <p class="lesson-intro"><strong>Plain English:</strong> Some tools explain what you want; other tools restrict what can happen. Think of project instructions as a sign that says “please,” and permissions as a locked door that says “you cannot.”</p>
+      <p>Instructions and skills guide Claude but cannot guarantee it will behave exactly as asked. Permissions, hooks, and sandbox controls can block or check certain actions. Use both: explain the goal, then protect important boundaries.</p>
+      <div class="table-wrap"><table><thead><tr><th>Block</th><th>Lives where</th><th>Loads</th><th>Token cost</th><th>Best for</th><th>Trade-off</th></tr></thead><tbody>
+        <tr><td><code>CLAUDE.md</code></td><td>Project root or nested folder</td><td>Loaded as instructions</td><td>Uses context</td><td>Project map and commands</td><td>Keep it short and factual</td></tr>
+        <tr><td><code>.claude/rules/</code></td><td>Project folders</td><td>According to rule scope</td><td>Uses context</td><td>Extra instructions for files or topics</td><td>Rules can conflict or go stale</td></tr>
+        <tr><td>Skills</td><td>Personal or project folders</td><td>Available when relevant</td><td>Usually on use</td><td>Reusable step-by-step procedures</td><td>Instructions still need review</td></tr>
+        <tr><td>Subagents</td><td><code>.claude/agents/</code></td><td>When selected or invoked</td><td>Separate task context</td><td>Bounded review or research</td><td>You must integrate their findings</td></tr>
+        <tr><td>Hooks</td><td>Settings JSON</td><td>At configured events</td><td>Runs a command</td><td>Repeatable lint or test checks</td><td>Broken hooks can slow or block work</td></tr>
+        <tr><td>Permissions</td><td>Settings JSON</td><td>When a tool action is requested</td><td>No prompt text</td><td>Allow or block specific actions</td><td>Test rules; overly broad rules are risky</td></tr>
+        <tr><td>MCP</td><td>User or project config</td><td>When server tools are available</td><td>May use context</td><td>Connect Claude to external tools</td><td>Grant only needed access</td></tr>
+      </tbody></table></div>
+      <p class="practice"><strong>Try it:</strong> Put “run <code>node --check app.js</code> after JavaScript edits” in project instructions. Add a permission rule separately if you need to block an unsafe operation. A sentence alone is not a security boundary.</p>
+    </section>
+
+    <section id="skills" class="section searchable" data-search>
+      <div class="section-heading"><span>06</span><h2>Save repeatable work as skills</h2></div>
+      <p class="lesson-intro"><strong>Plain English:</strong> A skill is a saved recipe Claude can follow for a repeatable job. “Review a pull request” is a good recipe; a one-time feature request usually is not.</p>
+      <pre><code>~/.claude/skills/&lt;name&gt;/SKILL.md        # personal, not committed
+.claude/skills/&lt;name&gt;/SKILL.md          # team, committed</code></pre>
+      <p><strong>Where to save it:</strong> Use a global skill for your personal workflow across repositories. Use a project skill when the whole team should get the same recipe in Git. If instructions conflict, follow your organization's enterprise rules first, then personal/global instructions, then project guidance.</p>
+      <p>Name skills by domain and workflow, for example <code>payments-api-review</code> or <code>release-diagnostics</code>, rather than generic names such as <code>engineer</code> or <code>review</code> that clash across teams.</p>
+      <div class="tabs" data-tab-group="skill-scope">
+        <div class="tab-list" role="tablist" aria-label="Skill scope"><button role="tab" aria-selected="true" data-tab="global">Global</button><button role="tab" aria-selected="false" data-tab="project">Project</button></div>
+        <div class="tab-panel" data-panel="global"><pre><code>mkdir -p ~/.claude/skills/pr-review
+cp templates/SKILL.md ~/.claude/skills/pr-review/SKILL.md</code></pre></div>
+        <div class="tab-panel" data-panel="project" hidden><pre><code>mkdir -p .claude/skills/pr-review
+cp templates/SKILL.md .claude/skills/pr-review/SKILL.md
+git add .claude/skills/pr-review/SKILL.md</code></pre></div>
+      </div>
+      <p class="practice"><strong>Try it:</strong> Pick a task you have repeated at least twice. Write its steps in <code>SKILL.md</code>, including what evidence to inspect and what the final answer should contain. Do not put a secret or one-time task state in a shared skill.</p>
+    </section>
+
+    <section id="commands" class="section searchable" data-search>
+      <div class="section-heading"><span>07</span><h2>Use and create slash commands</h2></div>
+      <p class="lesson-intro"><strong>Plain English:</strong> A slash command is a shortcut you type into Claude Code. Built-in commands control a session; custom commands run a saved prompt for a repeatable task.</p>
+      <div class="table-wrap"><table><thead><tr><th>Category</th><th>Commands</th></tr></thead><tbody>
+        <tr><td>Session / Context</td><td><code>/clear</code>, <code>/compact</code>, <code>/context</code>, <code>/btw</code>, <code>/rewind</code>, <code>/resume</code>, <code>/branch</code></td></tr>
+        <tr><td>Setup / Config</td><td><code>/init</code>, <code>/memory</code>, <code>/mcp</code>, <code>/permissions</code>, <code>/model</code>, <code>/effort</code></td></tr>
+        <tr><td>Planning / Execution</td><td><code>/plan</code>, <code>/goal</code>, <code>/diff</code>, <code>/code-review</code>, <code>/security-review</code>, <code>/tasks</code></td></tr>
+        <tr><td>Inspection / Utilities</td><td><code>/usage</code>, <code>/cost</code>, <code>/copy</code>, <code>/help</code>, <code>/sandbox</code>, <code>/doctor</code></td></tr>
+      </tbody></table></div>
+      <p>Create project commands in <code>.claude/commands/&lt;name&gt;.md</code> or personal commands in <code>~/.claude/commands/&lt;name&gt;.md</code>. Subfolders form namespaces: <code>.claude/commands/pr/review.md</code> becomes <code>/pr:review</code>. Custom commands cannot override built-ins.</p>
+      <pre><code>---
+description: Draft a review-ready pull request
+argument-hint: "[base branch]"
+allowed-tools: Bash(git:*)
+model: sonnet
+---
+Inspect the diff against $ARGUMENTS.
+Summarize behavior, risk, test coverage, and rollback.
+Do not edit files.</code></pre>
+      <p>Use <code>$ARGUMENTS</code> for text passed after the command. Keep allowed tools narrow and set <code>model</code> only when the command consistently needs a specific tier. Available built-ins can differ by Claude Code version; use <code>/help</code> in your installed version as the source of truth.</p>
+      <p class="practice"><strong>Try it:</strong> Run <code>/help</code> and find one session command. Then read <code>.claude/commands/review.md</code> in this repository to see a small custom command example.</p>
+    </section>
+
+    <section id="mcp" class="section searchable" data-search>
+      <div class="section-heading"><span>08</span><h2>Connect Claude to external tools (MCP)</h2></div>
+      <p class="lesson-intro"><strong>Plain English:</strong> MCP is a standard connection that lets Claude call tools in another service—for example, searching an issue tracker. A connection may be able to read or change real data, so treat it like granting a person access.</p>
+      <h3>Remote HTTP (recommended)</h3>
+      <pre><code>claude mcp add --transport http &lt;name&gt; &lt;url&gt;</code></pre>
+      <p>SSE is deprecated; prefer HTTP for remote integrations.</p>
+      <h3>Local stdio</h3>
+      <pre><code>claude mcp add --scope user --env GITHUB_TOKEN="$GITHUB_TOKEN" github -- npx -y @modelcontextprotocol/server-github</code></pre>
+      <p>Run <code>claude mcp list</code> to verify, use <code>/mcp</code> for OAuth browser sign-in or disabling unused servers, and remove stale integrations with <code>claude mcp remove &lt;name&gt;</code>.</p>
+      <h3>Scope and precedence</h3>
+      <p><strong>Scope</strong> answers “who should use this connection?” Local scope is private to your machine and project, project scope is shared with the repository, and user scope is available to you across repositories.</p>
+      <div class="table-wrap"><table><thead><tr><th>Scope</th><th>Precedence</th><th>Storage</th><th>Use</th></tr></thead><tbody>
+        <tr><td>Local</td><td>Highest</td><td><code>~/.claude.json</code>, per project</td><td>Private machine/project integration</td></tr>
+        <tr><td>Project</td><td>Middle</td><td><code>.mcp.json</code>, committed</td><td>Team integration with <code>${ENV_VAR}</code> expansion</td></tr>
+        <tr><td>User</td><td>Lowest</td><td><code>~/.claude.json</code>, all repos</td><td>Personal tool shared across projects</td></tr>
+      </tbody></table></div>
+      <p class="practice"><strong>Try it:</strong> If you do not need an integration today, skip MCP setup. If you do, connect a read-only test service first, verify it with <code>claude mcp list</code>, then remove it when finished.</p>
+      <details><summary>Trade-offs and a quick check</summary><p>MCP can save manual switching, but adds setup and access risk. A server's tool descriptions can also use context before you call a tool. Never put a real token in committed configuration. <strong>Check:</strong> Do you know which account the server can access and whether it can write data?</p></details>
+    </section>
+
+    <section id="modes" class="section searchable" data-search>
+      <div class="section-heading"><span>09</span><h2>Choose Ask, Plan, or Build</h2></div>
+      <p class="lesson-intro"><strong>Plain English:</strong> These are three levels of action. Ask means “explain,” Plan means “work out the steps,” and Build means “make the changes.” Use the least powerful mode that fits your task.</p>
+      <div class="table-wrap"><table><thead><tr><th>Mode</th><th>Behavior</th><th>Best for</th><th>Avoid for</th></tr></thead><tbody>
+        <tr><td>Ask / Side Question</td><td>Normal chat or <code>/btw</code>; reads/explains without polluting the primary task</td><td>Definitions and quick code questions</td><td>Implementation decisions needing edits</td></tr>
+        <tr><td>Plan Mode</td><td><code>Shift+Tab</code>, <code>/plan</code>, or <code>claude --permission-mode plan</code>; read-only exploration and Markdown plan</td><td>Multi-file, risky, or architecture-heavy work</td><td>Typos and deterministic CI jobs</td></tr>
+        <tr><td>Build with approval</td><td>Pauses for review of each edit/operation</td><td>Production-critical or unfamiliar code</td><td>Fast bulk boilerplate</td></tr>
+        <tr><td>Build with auto-accept</td><td>Executes routine approved edits automatically</td><td>Batch tests and boilerplate</td><td>Unreviewed architecture or destructive commands</td></tr>
+      </tbody></table></div>
+      <p>In Plan Mode, press <code>Ctrl+G</code> to edit the generated Markdown plan before implementation. Read the plan and confirm its files and checks before switching to Build.</p>
+      <p class="practice"><strong>Try it:</strong> Ask Claude to explain one function without editing. For a change across multiple files, ask for a plan and review it. Only then allow a small, reversible edit.</p>
+    </section>
+
+    <section id="prompting" class="section searchable" data-search>
+      <div class="section-heading"><span>10</span><h2>Write a clear engineering request</h2></div>
+      <p class="lesson-intro"><strong>Plain English:</strong> A useful prompt is a small work request. Tell Claude where to look, what result you want, what must not change, and how you will check the result.</p>
+      <p class="callout"><strong>A simple recipe:</strong> <code>Goal + files/context + constraints + verification</code>. You do not need clever wording; you need a clear boundary and a way to tell whether the work is done.</p>
+      <div class="table-wrap"><table><thead><tr><th>High-signal prompt</th><th>Vague anti-pattern</th></tr></thead><tbody>
+        <tr><td>“In <code>app.js</code>, make Escape clear search. Keep the existing shortcut behavior. Run <code>node --check app.js</code> and tell me what changed.”</td><td>“Improve search and make the app better.”</td></tr>
+        <tr><td>“Read <code>index.html</code> and <code>app.js</code> first. Do not add packages. If behavior is unclear, ask before editing.”</td><td>“Rewrite this using a modern framework.”</td></tr>
+        <tr><td>“Work only in <code>src/billing</code>; do not change acceptance tests; run <code>npm test</code>”</td><td>“Fix bugs everywhere”</td></tr>
+        <tr><td>“This task is unrelated; first run <code>/clear</code>, then implement…”</td><td>“Keep this massive conversation and understand the context”</td></tr>
+      </tbody></table></div>
+      <h3>Clarify Before Building</h3>
+      <pre><code>Before editing any files, list your assumptions and ask up to 3 clarifying
+questions if anything about scope, edge cases, or existing conventions is
+ambiguous. Wait for my answer.</code></pre>
+      <p class="practice"><strong>Try it:</strong> Copy the first good example and ask Claude to explain the expected change before it edits. Compare that explanation with the request; fix any mismatch before granting edit access.</p>
+    </section>
+
+    <section id="hallucinations" class="section searchable" data-search>
+      <div class="section-heading"><span>11</span><h2>Check important answers before trusting them</h2></div>
+      <p class="lesson-intro"><strong>Plain English:</strong> A hallucination is an answer that sounds confident but is wrong or unsupported—for example, a command that does not exist in your installed version.</p>
+      <p>Do not try to solve this by asking Claude to “be accurate.” Give it evidence to inspect, ask it to say what it could not verify, and check important results yourself.</p>
+      <div class="table-wrap"><table><thead><tr><th>What triggers hallucinations</th><th>What prevents them</th></tr></thead><tbody>
+        <tr><td>Guessing library versions or APIs</td><td>Read local <code>package.json</code>, lockfiles, and installed source first</td></tr>
+        <tr><td>Vague repo-wide requests</td><td>Scope exact files, directories, contracts, and acceptance criteria</td></tr>
+        <tr><td>Stale context above roughly 80%</td><td>Use <code>/clear</code> or <code>/compact</code> before precision work</td></tr>
+        <tr><td>No test or verification loop</td><td>Require <code>npm test</code>, <code>pytest</code>, <code>tsc --noEmit</code>, or a targeted equivalent</td></tr>
+      </tbody></table></div>
+      <p class="practice"><strong>Try it:</strong> When Claude suggests a command or API, ask where it found that in this repository or installed tool. Run the relevant check yourself and read the output, rather than relying on “it should work.”</p>
+      <details><summary>Trade-offs and a quick check</summary><p>Tests catch many mistakes, but not every product or design issue. Combine automated checks with a manual review of the actual diff. <strong>Check:</strong> Can you point to evidence for each important claim and a test for the behavior you changed?</p></details>
+    </section>
+
+    <section id="context" class="section searchable" data-search>
+      <div class="section-heading"><span>12</span><h2>Save decisions for future work</h2></div>
+      <p class="lesson-intro"><strong>Plain English:</strong> A chat is temporary; a Markdown file in your project can be reviewed and found later. Save decisions that future engineers will need, not every conversation.</p>
+      <p>An architecture decision record (ADR) is a short note that records a decision, why it was made, and what alternatives were rejected. A debugging post-mortem records what failed and how the team will prevent a repeat.</p>
+      <h3>Obsidian</h3>
+      <p>Keep a local vault of <code>.md</code> files, use <code>[[wiki-links]]</code> to connect decisions and components, inspect the graph for ownership gaps, and point Claude at the vault or symlink <code>notes/</code> into the repository context.</p>
+      <h3>Apple Notes</h3>
+      <p>Capture incidents and decisions with zero friction. When a note becomes durable engineering knowledge, export the decision and evidence into <code>docs/context/*.md</code> with a stable filename and date.</p>
+      <p class="practice"><strong>Try it:</strong> After a useful decision, write five lines: context, decision, reason, alternatives, and date. Save team decisions in the repository; keep personal notes out of shared commits unless approved.</p>
+      <details><summary>Trade-offs and a quick check</summary><p>A note does not automatically enter Claude’s context. Refer to it explicitly, for example <code>@docs/context/adr-001.md</code>. <strong>Check:</strong> Can a teammate understand the decision without access to your private notes?</p></details>
+    </section>
+
+    <section id="workflows" class="section searchable" data-search>
+      <div class="section-heading"><span>13</span><h2>Automate carefully (advanced)</h2></div>
+      <p class="lesson-intro"><strong>For later:</strong> These are advanced workflows. You can use Claude productively without any of them. Learn how to inspect changes and run tests first; add automation only when a repeated problem justifies the extra setup.</p>
+      <h3>Parallel Git worktrees</h3>
+      <p>A Git worktree is a second working folder attached to the same repository. It lets two tasks use separate branches without overwriting each other's files. Run <code>claude --worktree</code> only after you understand your team's Git workflow, and check cleanup behavior before relying on it.</p>
+      <h3>Sandbox &amp; hard deny rules</h3>
+      <pre><code>/sandbox</code></pre>
+      <p>A sandbox limits where commands can read, write, or connect. Permissions add explicit allow/deny rules. Review the rules for your installation and repository; do not assume a sample pattern is a complete security boundary.</p>
+      <h3>Self-healing Stop hooks &amp; prompt audit</h3>
+      <pre><code>/doctor prompt-audit
+/doctor</code></pre>
+      <p>A Stop hook can run a check before a session ends. Start with one fast check (such as syntax validation), confirm how failures are reported, and add loop limits. A broken hook can otherwise stop every session from finishing.</p>
+      <h3>Headless / CI mode</h3>
+      <pre><code>cat build.log | claude -p "root-cause this failure and propose one minimal fix"
+claude -p --permission-mode auto --max-turns 8 --max-budget-usd 2.00 "run the migration dry-run"</code></pre>
+      <p>Headless mode runs Claude from a command without an interactive editor. Begin with read-only analysis of a log; do not grant automatic write permissions to production CI until access, budget, and review controls are in place.</p>
+      <h3>Repository hygiene</h3>
+      <p>Keep generated files, caches, and logs out of source control with a careful <code>.gitignore</code>. Do not lock or modify tests to hide failures; keep acceptance tests stable so they can reveal regressions.</p>
+      <p class="practice"><strong>Try it:</strong> Start with read-only log analysis: <code>cat build.log | claude -p "Explain the first failing error. Do not edit files."</code>. Review the diagnosis before considering an automated fix.</p>
+      <details><summary>Trade-offs and a quick check</summary><p>Automation saves repeated effort but can repeat a mistake quickly. Add one capability at a time, test it in a non-production repository, and preserve human review for risky changes. <strong>Check:</strong> Can you stop, inspect, and undo what the automation does?</p></details>
+    </section>
+
+    <footer>
+      <p>Claude Ops · Zero-build-step learning guide · <a href="templates/CLAUDE.md">Starter templates</a></p>
+    </footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

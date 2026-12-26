@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/"
+    },
+    "internal-api": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@example/internal-mcp-server"],
+      "env": {
+        "API_KEY": "${INTERNAL_API_KEY}",
+        "API_BASE_URL": "${INTERNAL_API_BASE_URL}"
+      }
+    }
+  }
+}

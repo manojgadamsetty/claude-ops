@@ -1,0 +1,36 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/.env)",
+      "Bash(git * --hard*)",
+      "Bash(git clean *)",
+      "Edit(/tests/acceptance/**)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npm run lint --silent",
+            "timeout": 120
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npm run typecheck --silent && npm test --silent",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}
